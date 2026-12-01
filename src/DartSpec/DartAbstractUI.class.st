@@ -62,6 +62,19 @@ DartAbstractUI >> listPresenter [
 	^ listPresenter
 ]
 
+{ #category : 'as yet unclassified' }
+DartAbstractUI >> restoreItems [
+
+	self linkRepository ifNil: [ ^ self ].
+	self items: self itemsInRepository
+]
+
+{ #category : 'api - selection' }
+DartAbstractUI >> selectFirst [
+
+	self listPresenter selectFirst
+]
+
 { #category : 'accessing' }
 DartAbstractUI >> selectedItem [
 

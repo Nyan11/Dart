@@ -1,44 +1,53 @@
 Class {
 	#name : 'DartDynamicLinkMpBackend',
-	#superclass : 'DartDynamicLinkBackend',
+	#superclass : 'DartLinkRepositoryBackend',
 	#instVars : [
-		'handler',
-		'proxy'
+		'proxies'
 	],
 	#category : 'DartDynamicLinks-MethodProxies',
 	#package : 'DartDynamicLinks-MethodProxies'
 }
 
-{ #category : 'accessing' }
-DartDynamicLinkMpBackend >> handler [
+{ #category : 'instrumentation' }
+DartDynamicLinkMpBackend >> addProxyOnBehavior: aBehavior forLinks: aCollection [
 
-	^ handler
+	| handler proxy |
+	handler := DartDynamicLinkMpHandler new
+		           links: aCollection;
+		           linkRepository: self linkRepository;
+		           yourself.
+	proxy := MpMethodProxy onMethod: aBehavior handler: handler.
+	self proxies add: proxy
 ]
 
 { #category : 'accessing' }
-DartDynamicLinkMpBackend >> proxy [
+DartDynamicLinkMpBackend >> initialize [
 
-	^ proxy
+	super initialize.
+	proxies := OrderedCollection new
 ]
 
 { #category : 'instrumentation' }
-DartDynamicLinkMpBackend >> startInstrumentation [
+DartDynamicLinkMpBackend >> installInstrumentation [
 
-	| tmp2 |
-	tmp2 := DartDynamicLinkMpHandler new.
-	tmp2 link: self link.
-	handler := tmp2 yourself.
-	proxy := MpMethodProxy
-		         onMethod: self link linkedBehavior method
-		         handler: handler.
-	self proxy
-		install;
-		enableInstrumentation
+	| behaviorDictionary |
+	behaviorDictionary := self linkRepository behaviorDictionary.
+	behaviorDictionary keysAndValuesDo: [ :key :value | self addProxyOnBehavior: key forLinks: value ].
+	self proxies do: [ :each | each install ].
+	self proxies do: [ :each | each enableInstrumentation ].
+
 ]
 
 { #category : 'instrumentation' }
-DartDynamicLinkMpBackend >> stopInstrumentation [
+DartDynamicLinkMpBackend >> proxies [
 
-	self proxy ifNil: [ ^ self ].
-	self proxy uninstall
+	^ proxies
+]
+
+{ #category : 'instrumentation' }
+DartDynamicLinkMpBackend >> uninstallInstrumentation [
+
+	self proxies do: [ :each | each disableInstrumentation ].
+	self proxies do: [ :each | each uninstall ].
+	
 ]

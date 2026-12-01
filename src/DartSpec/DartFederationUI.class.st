@@ -46,6 +46,8 @@ DartFederationUI >> unselectAll [
 { #category : 'initialization' }
 DartFederationUI >> updateSelection: aRequirementReference [
 
-	requirementReferenceCodePresenter beForMethod: aRequirementReference storeMethod.
-	requirementReferenceCodePresenter text: aRequirementReference storeMethod sourceCode
+	requirementReferenceCodePresenter beForMethod:
+		aRequirementReference storeMethod.
+	requirementReferenceCodePresenter text:
+		aRequirementReference storeMethod sourceCode
 ]

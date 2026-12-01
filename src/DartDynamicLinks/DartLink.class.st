@@ -4,25 +4,11 @@ Class {
 	#instVars : [
 		'linkedRequirementReference',
 		'linkedBehavior',
-		'configuration',
-		'backend'
+		'configuration'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
 }
-
-{ #category : 'accessing' }
-DartLink >> backend [
-
-	^ backend
-]
-
-{ #category : 'accessing' }
-DartLink >> backend: aDynmicLinkBackend [
-
-	backend := aDynmicLinkBackend.
-	aDynmicLinkBackend link: self
-]
 
 { #category : 'accessing' }
 DartLink >> configuration [
@@ -58,16 +44,4 @@ DartLink >> linkedRequirementReference [
 DartLink >> linkedRequirementReference: anObject [
 
 	linkedRequirementReference := anObject
-]
-
-{ #category : 'instrumentation' }
-DartLink >> startDynamicTracing [
-
-	self backend startInstrumentation
-]
-
-{ #category : 'instrumentation' }
-DartLink >> stopDynamicTracing [
-
-	self backend stopInstrumentation
 ]

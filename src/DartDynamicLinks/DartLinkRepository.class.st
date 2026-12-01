@@ -3,20 +3,14 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'instrumentationIsStarted',
-		'backendClass',
+		'backend',
 		'links',
-		'dynamicLinkExecutionResults',
+		'results',
 		'federation'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
 }
-
-{ #category : 'adding' }
-DartLinkRepository >> addDynamicLinkExecutionResult: arg1 [
-
-	self dynamicLinkExecutionResults add: arg1
-]
 
 { #category : 'actions' }
 DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: aBehaviour [
@@ -28,33 +22,46 @@ DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: a
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> addLinkToRequirement: arg1 andBehavior: arg2 withConfiguration: arg3 [
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: aBehaviour withConfiguration: aConfiguration [
 
-	| tmp1 tmp2 tmp4 tmp6 |
-	tmp4 := self backendClass new.
-	tmp4 linkRepository: self.
-	tmp2 := tmp4 yourself.
-	tmp6 := DartLink new.
-	tmp6
-		backend: tmp2;
-		linkedRequirementReference: arg1;
-		linkedBehavior: arg2.
-	tmp1 := tmp6 configuration: arg3.
-	self links add: tmp1.
-	self instrumentationIsStarted ifTrue: [ tmp1 startInstrumentation ].
-	^ tmp1
+	| link |
+	link := DartLink new
+		        linkedRequirementReference: aRequirementReference;
+		        linkedBehavior: aBehaviour;
+		        configuration: aConfiguration;
+		        yourself.
+	self links add: link.
+	^ link
+]
+
+{ #category : 'adding' }
+DartLinkRepository >> addResult: aDartLinkResult [
+
+	self results add: aDartLinkResult
 ]
 
 { #category : 'accessing' }
-DartLinkRepository >> backendClass [
+DartLinkRepository >> backend [
 
-	^ backendClass
+	^ backend
 ]
 
 { #category : 'accessing' }
-DartLinkRepository >> backendClass: anObject [
+DartLinkRepository >> backend: aDartLinkRepositoryBackend [
 
-	backendClass := anObject
+	backend := aDartLinkRepositoryBackend.
+	aDartLinkRepositoryBackend linkRepository: self.
+]
+
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> behaviorDictionary [
+
+	| dictionary |
+	dictionary := Dictionary new.
+	self links do: [ :link |
+		dictionary at: link linkedBehavior ifPresent: [ :col | col add: link ] ifAbsentPut: [ OrderedCollection with: link ].
+	].
+	^ dictionary
 ]
 
 { #category : 'initialization' }
@@ -67,12 +74,6 @@ DartLinkRepository >> defaultBackendClass [
 DartLinkRepository >> defaultConfiguration [
 
 	^ DartLinkConfiguration new
-]
-
-{ #category : 'initialization' }
-DartLinkRepository >> dynamicLinkExecutionResults [
-
-	^ dynamicLinkExecutionResults
 ]
 
 { #category : 'accessing' }
@@ -93,20 +94,15 @@ DartLinkRepository >> initialize [
 	super initialize.
 	instrumentationIsStarted := false.
 	links := OrderedCollection new.
-	dynamicLinkExecutionResults := OrderedCollection new.
-	backendClass := self defaultBackendClass
+	results := OrderedCollection new.
+
+	self backend: self defaultBackendClass new
 ]
 
 { #category : 'accessing' }
 DartLinkRepository >> instrumentationIsStarted [
 
-	^ instrumentationIsStarted
-]
-
-{ #category : 'accessing' }
-DartLinkRepository >> instrumentationIsStarted: anObject [
-
-	instrumentationIsStarted := anObject
+	^ self backend instrumentationIsStarted
 ]
 
 { #category : 'as yet unclassified' }
@@ -118,19 +114,17 @@ DartLinkRepository >> links [
 { #category : 'initialization' }
 DartLinkRepository >> results [
 
-	^ dynamicLinkExecutionResults
+	^ results
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> startDynamicTracing [
+DartLinkRepository >> startTracing [
 
-	self instrumentationIsStarted: true.
-	self links do: [ :arg1 | arg1 startDynamicTracing ]
+	self backend startTracing
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> stopDynamicTracing [
+DartLinkRepository >> stopTracing [
 
-	self instrumentationIsStarted: false.
-	self links do: [ :arg1 | arg1 stopDynamicTracing ]
+	self backend stopTracing
 ]
