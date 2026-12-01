@@ -76,6 +76,19 @@ DartLinkRepository >> defaultConfiguration [
 	^ DartLinkConfiguration new
 ]
 
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> documentDictionary [
+
+	| dictionary |
+	dictionary := Dictionary new.
+	self federation requirementReferences do: [ :req |
+			dictionary
+				at: req documentReference
+				ifPresent: [ :col | col add: req ]
+				ifAbsentPut: [ OrderedCollection with: req ] ].
+	^ dictionary
+]
+
 { #category : 'accessing' }
 DartLinkRepository >> federation [
 
@@ -109,6 +122,19 @@ DartLinkRepository >> instrumentationIsStarted [
 DartLinkRepository >> links [
 
 	^ links
+]
+
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> objectDictionary [
+
+	| dictionary |
+	dictionary := Dictionary new.
+	self results do: [ :result |
+			dictionary
+				at: result object
+				ifPresent: [ :col | col add: result ]
+				ifAbsentPut: [ OrderedCollection with: result ] ].
+	^ dictionary
 ]
 
 { #category : 'initialization' }
