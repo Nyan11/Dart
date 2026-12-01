@@ -115,6 +115,12 @@ DartLinkRepository >> links [
 	^ links
 ]
 
+{ #category : 'initialization' }
+DartLinkRepository >> results [
+
+	^ dynamicLinkExecutionResults
+]
+
 { #category : 'actions' }
 DartLinkRepository >> startDynamicTracing [
 

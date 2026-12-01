@@ -12,6 +12,15 @@ Class {
 	#package : 'DartRequirementFederation'
 }
 
+{ #category : 'comparing' }
+DartRequirementReference >> = anObject [
+	"Answer whether the receiver and anObject represent the same object."
+
+	self == anObject ifTrue: [ ^ true ].
+	self class = anObject class ifFalse: [ ^ false ].
+	^ storeMethod = anObject storeMethod
+]
+
 { #category : 'accessing' }
 DartRequirementReference >> contents [
 
@@ -34,6 +43,13 @@ DartRequirementReference >> documentReference [
 DartRequirementReference >> documentReference: anObject [
 
 	documentReference := anObject
+]
+
+{ #category : 'comparing' }
+DartRequirementReference >> hash [
+	"Answer an integer value that is related to the identity of the receiver."
+
+	^ storeMethod hash
 ]
 
 { #category : 'initialization' }
