@@ -4,7 +4,8 @@ Class {
 	#instVars : [
 		'staticLinkList',
 		'staticLinkCode',
-		'staticLinkRepository'
+		'linkRepository',
+		'selectionHandled'
 	],
 	#category : 'DartSpec',
 	#package : 'DartSpec'
@@ -22,27 +23,62 @@ DartStaticLinkUI >> defaultLayout [
 { #category : 'layout' }
 DartStaticLinkUI >> initializePresenters [
 
+	selectionHandled := false.
+
 	staticLinkList := self newTable.
-	staticLinkCode := self newCode
+	staticLinkCode := self newCode.
+	
+	staticLinkList whenSelectedItemChangedDo: [ :selection | self selectedItemChanged: selection ]
 ]
 
 { #category : 'accessing' }
-DartStaticLinkUI >> staticLinkRepository [
+DartStaticLinkUI >> linkRepository [
 
-	^ staticLinkRepository
+	^ linkRepository
 ]
 
 { #category : 'accessing' }
-DartStaticLinkUI >> staticLinkRepository: anObject [
+DartStaticLinkUI >> linkRepository: anObject [
 
-	staticLinkRepository := anObject.
+	linkRepository := anObject.
 	self updatePresenter
+]
+
+{ #category : 'layout' }
+DartStaticLinkUI >> selectedItemChanged: aDartLink [
+
+	self selectionHandled ifTrue: [ ^ self ].
+	self selectionHandled: true.
+	self unselectAll.
+	aDartLink ifNil: [
+			self selectionHandled: false.
+			^ self ].
+	staticLinkCode beForMethod: aDartLink linkedBehavior; text: aDartLink linkedBehavior sourceCode.
+	self selectionHandled: false
+]
+
+{ #category : 'accessing' }
+DartStaticLinkUI >> selectionHandled [
+
+	^ selectionHandled
+]
+
+{ #category : 'accessing' }
+DartStaticLinkUI >> selectionHandled: anObject [
+
+	selectionHandled := anObject
+]
+
+{ #category : 'layout' }
+DartStaticLinkUI >> unselectAll [
+
+	staticLinkCode text: ''
 ]
 
 { #category : 'accessing' }
 DartStaticLinkUI >> updatePresenter [
 
 	super updatePresenter.
-	self staticLinkRepository ifNil: [ ^ self ].
-	staticLinkList items: self staticLinkRepository staticLinks
+	self linkRepository ifNil: [ ^ self ].
+	staticLinkList items: self linkRepository links
 ]

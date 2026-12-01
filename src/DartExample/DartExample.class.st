@@ -28,10 +28,13 @@ DartExample class >> federation [
 DartExample class >> links [
 
 	<DartLinks>
-	^ DartLinkRepository new 
-		addLinkToRequirement: self req_0001_0001 andBehavior: DartObjectExample >> #test1;
-		addLinkToRequirement: self req_0001_0002 andBehavior: DartObjectExample >> #test2;
-		yourself
+	^ DartLinkRepository new
+		  federation: self federation;
+		  addLinkToRequirement: self req_0001_0001
+		  andBehavior: DartObjectExample >> #test1;
+		  addLinkToRequirement: self req_0001_0002
+		  andBehavior: DartObjectExample >> #test2;
+		  yourself
 ]
 
 { #category : 'generated-requirement-reference' }
