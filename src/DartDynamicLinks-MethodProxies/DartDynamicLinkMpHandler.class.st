@@ -18,7 +18,8 @@ DartDynamicLinkMpHandler >> afterExecutionWithReceiver: receiver arguments: args
 				afterExecutionWithReceiver: receiver
 				arguments: args
 				returnValue: value
-				link: each ]
+				link: each ].
+	^ value
 ]
 
 { #category : 'evaluating' }
