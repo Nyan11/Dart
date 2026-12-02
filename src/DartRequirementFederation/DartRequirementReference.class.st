@@ -3,14 +3,23 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'contents',
-		'format',
-		'document',
+		'requirementCollector',
+		'documentReference',
 		'requirementNumber',
 		'storeMethod'
 	],
 	#category : 'DartRequirementFederation',
 	#package : 'DartRequirementFederation'
 }
+
+{ #category : 'comparing' }
+DartRequirementReference >> = anObject [
+	"Answer whether the receiver and anObject represent the same object."
+
+	self == anObject ifTrue: [ ^ true ].
+	self class = anObject class ifFalse: [ ^ false ].
+	^ storeMethod = anObject storeMethod
+]
 
 { #category : 'accessing' }
 DartRequirementReference >> contents [
@@ -25,27 +34,22 @@ DartRequirementReference >> contents: anObject [
 ]
 
 { #category : 'accessing' }
-DartRequirementReference >> document [
+DartRequirementReference >> documentReference [
 
-	^ document
+	^ documentReference
 ]
 
 { #category : 'accessing' }
-DartRequirementReference >> document: anObject [
+DartRequirementReference >> documentReference: anObject [
 
-	document := anObject
+	documentReference := anObject
 ]
 
-{ #category : 'accessing' }
-DartRequirementReference >> format [
+{ #category : 'comparing' }
+DartRequirementReference >> hash [
+	"Answer an integer value that is related to the identity of the receiver."
 
-	^ format
-]
-
-{ #category : 'accessing' }
-DartRequirementReference >> format: anObject [
-
-	format := anObject
+	^ storeMethod hash
 ]
 
 { #category : 'initialization' }
@@ -56,6 +60,30 @@ DartRequirementReference >> initialize [
 	possibleStoreMethod := thisContext sender sender method.
 	(possibleStoreMethod hasPragmaNamed: #DartRequirement) ifTrue: [
 		self storeMethod: possibleStoreMethod ]
+]
+
+{ #category : 'testing' }
+DartRequirementReference >> isDocumentReference [
+
+	^ false
+]
+
+{ #category : 'testing' }
+DartRequirementReference >> isRequirementReference [
+
+	^ true
+]
+
+{ #category : 'accessing' }
+DartRequirementReference >> requirementCollector [
+
+	^ requirementCollector
+]
+
+{ #category : 'accessing' }
+DartRequirementReference >> requirementCollector: anObject [
+
+	requirementCollector := anObject
 ]
 
 { #category : 'accessing' }
