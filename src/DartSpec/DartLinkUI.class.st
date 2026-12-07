@@ -36,16 +36,25 @@ DartLinkUI >> linkCodePresenter [
 	^ linkCodePresenter
 ]
 
-{ #category : 'layout' }
-DartLinkUI >> unselectAll [
+{ #category : 'initialization' }
+DartLinkUI >> listPresenterColumns [
 
-	linkCodePresenter text: ''
+	^ {
+		  (SpStringTableColumn
+			   title: 'Class'
+			   evaluated: [ :item | item linkedBehavior classBinding key ]).
+		  (SpStringTableColumn
+			   title: 'Method'
+			   evaluated: [ :item | item linkedBehavior selector ]) }
 ]
 
 { #category : 'layout' }
 DartLinkUI >> updateSelection: aDartLink [
 
+	| linkedBehavior |
+	aDartLink ifEmpty: [ 	linkCodePresenter text: ''. ^ self ].
+	linkedBehavior := aDartLink first linkedBehavior.
 	linkCodePresenter
-		beForMethod: aDartLink linkedBehavior;
-		text: aDartLink linkedBehavior sourceCode
+		beForMethod: linkedBehavior;
+		text: linkedBehavior sourceCode
 ]

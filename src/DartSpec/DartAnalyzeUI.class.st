@@ -136,17 +136,18 @@ DartAnalyzeUI >> updateButtons [
 { #category : 'initialization' }
 DartAnalyzeUI >> updateSelectionWithFederationPoV [
 
-	| currentRequirement allLinks allResults |
-	currentRequirement := federationUI selectedItem.
-	currentRequirement ifNil: [ ^ self ].
+	| currentRequirements allLinks allResults |
+	currentRequirements := federationUI selectedItems.
+	currentRequirements ifEmpty: [ ^ self ].
 
-	allLinks := self linkRepository links select: [ :each |
-		            each linkedRequirementReference = currentRequirement ].
-	allResults := self linkRepository results
-		              select: [ :each | allLinks includes: each link ].
+	allLinks := (self linkRepository links select: [ :each |
+		             currentRequirements includes:
+			             each linkedRequirementReference ]) removeDuplicates.
+	allResults := self linkRepository results select: [ :each |
+		              allLinks includes: each link ].
 
-	linkUI items: allLinks.
-	resultUI items: allResults.
+	linkUI items: allLinks removeDuplicates.
+	resultUI items: allResults removeDuplicates.
 
 	allLinks ifNotEmpty: [ linkUI selectFirst ].
 	allResults ifNotEmpty: [ resultUI selectFirst ]
@@ -155,15 +156,16 @@ DartAnalyzeUI >> updateSelectionWithFederationPoV [
 { #category : 'initialization' }
 DartAnalyzeUI >> updateSelectionWithLinkPoV [
 
-	| currentLink allResults |
-	currentLink := linkUI selectedItem.
-	currentLink ifNil: [ ^ self ].
+	| currentLinks allResults |
+	currentLinks := linkUI selectedItems.
+	currentLinks ifEmpty: [ ^ self ].
 
-	federationUI items: { currentLink linkedRequirementReference }.
+	federationUI items:
+		(currentLinks collect: #linkedRequirementReference).
 	federationUI selectFirst.
 
-	allResults := self linkRepository results
-		              select: [ :each | each link = currentLink ].
+	allResults := (self linkRepository results select: [ :each |
+		               currentLinks includes: each link ]) removeDuplicates.
 	resultUI items: allResults.
 	allResults ifNotEmpty: [ resultUI selectFirst ]
 ]
@@ -171,12 +173,13 @@ DartAnalyzeUI >> updateSelectionWithLinkPoV [
 { #category : 'initialization' }
 DartAnalyzeUI >> updateSelectionWithResultPoV [
 
-	| currentResult |
-	currentResult := resultUI selectedItem.
-	currentResult ifNil: [ ^ self ].
+	| currentResults |
+	currentResults := resultUI selectedItems.
+	currentResults ifEmpty: [ ^ self ].
 
-	linkUI items: { currentResult link }.
+	linkUI items: (currentResults collect: #link) removeDuplicates.
+	federationUI items: (currentResults collect: #requirementReference) removeDuplicates.
+	
 	linkUI selectFirst.
-	federationUI items: { currentResult requirementReference }.
 	federationUI selectFirst
 ]

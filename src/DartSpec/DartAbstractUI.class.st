@@ -18,21 +18,33 @@ DartAbstractUI >> callbackBlock [
 ]
 
 { #category : 'initialization' }
+DartAbstractUI >> contextMenu [
+
+	^ SpMenuPresenter new addGroup: [ :group |
+			  group addItem: [ :item |
+					  item
+						  name: 'Inspect selected items';
+						  action: [ self selectedItems inspect ] ] ]
+]
+
+{ #category : 'initialization' }
 DartAbstractUI >> initializePresenters [
 
 	super initializePresenters.
 	selectionHandled := false.
 	callbackBlock := [ :_ |  ].
-	
+
 	listPresenter := self newTable.
-	listPresenter whenSelectedItemChangedDo: [ :selection |
-		self selectedItemChanged: selection ]
+	listPresenter beMultipleSelection.
+	listPresenter whenSelectionChangedDo: [ :selection |
+		self selectedItemsChanged: selection selectedItems ].
+	listPresenter addColumns: self listPresenterColumns.
+	listPresenter contextMenu: self contextMenu
 ]
 
 { #category : 'api' }
 DartAbstractUI >> items: aCollection [
 
-	self unselectAll.
 	self listPresenter items: aCollection
 ]
 
@@ -62,6 +74,12 @@ DartAbstractUI >> listPresenter [
 	^ listPresenter
 ]
 
+{ #category : 'initialization' }
+DartAbstractUI >> listPresenterColumns [
+
+	^ self subclassResponsibility
+]
+
 { #category : 'as yet unclassified' }
 DartAbstractUI >> restoreItems [
 
@@ -76,24 +94,17 @@ DartAbstractUI >> selectFirst [
 ]
 
 { #category : 'accessing' }
-DartAbstractUI >> selectedItem [
+DartAbstractUI >> selectedItems [
 
-	^ listPresenter selectedItem
+	^ listPresenter selectedItems
 ]
 
 { #category : 'layout' }
-DartAbstractUI >> selectedItemChanged: anItem [
+DartAbstractUI >> selectedItemsChanged: anItem [
 
 	self selectionHandled ifTrue: [ ^ self ].
 	self selectionHandled: true.
-	self listPresenter unselectAll.
-	self unselectAll.
-	anItem ifNil: [
-			self selectionHandled: false.
-			^ self ].
-
 	self updateSelection: anItem.
-
 	self callbackBlock value: anItem.
 	self selectionHandled: false
 ]
@@ -108,12 +119,6 @@ DartAbstractUI >> selectionHandled [
 DartAbstractUI >> selectionHandled: anObject [
 
 	selectionHandled := anObject
-]
-
-{ #category : 'api - selection' }
-DartAbstractUI >> unselectAll [
-
-	self subclassResponsibility
 ]
 
 { #category : 'layout' }

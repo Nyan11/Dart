@@ -119,7 +119,7 @@ DartLinkRepositoryTest >> testResults [
 	self assert: self repository results size equals: 1.
 	self assert: self repository results first object equals: object.
 	self
-		assert: self repository results first requirementReference
+		assert: self repository results first linkedRequirementReference
 		equals: self requirement.
 	object
 		testMethod;

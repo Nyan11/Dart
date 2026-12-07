@@ -49,5 +49,6 @@ DartDynamicLinkMpBackend >> uninstallInstrumentation [
 
 	self proxies do: [ :each | each disableInstrumentation ].
 	self proxies do: [ :each | each uninstall ].
-	
+
+	Smalltalk garbageCollect.
 ]

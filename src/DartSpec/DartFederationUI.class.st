@@ -21,8 +21,7 @@ DartFederationUI >> defaultLayout [
 DartFederationUI >> initializePresenters [
 
 	super initializePresenters.
-	requirementReferenceCodePresenter := self newCode.
-	
+	requirementReferenceCodePresenter := self newCode
 ]
 
 { #category : 'accessing' }
@@ -31,23 +30,35 @@ DartFederationUI >> itemsInRepository [
 	^ self linkRepository federation requirementReferences
 ]
 
+{ #category : 'initialization' }
+DartFederationUI >> listPresenterColumns [
+
+	^ {
+		  (SpStringTableColumn
+			   title: 'ID'
+			   evaluated: [ :item | item storeMethod selector ]).
+		  (SpStringTableColumn title: 'Links' evaluated: [ :item |
+				   (self linkRepository links select: [ :each |
+					    each linkedRequirementReference = item ]) size printString ]).
+			(SpStringTableColumn title: 'Results' evaluated: [ :item |
+				   (self linkRepository results select: [ :each |
+					    each linkedRequirementReference = item ]) size printString ]) }
+]
+
 { #category : 'api - selection' }
 DartFederationUI >> requirementReferenceCodePresenter [
 
 	^ requirementReferenceCodePresenter
 ]
 
-{ #category : 'api - selection' }
-DartFederationUI >> unselectAll [
-
-	requirementReferenceCodePresenter text: ''
-]
-
 { #category : 'initialization' }
 DartFederationUI >> updateSelection: aRequirementReference [
 
-	requirementReferenceCodePresenter beForMethod:
-		aRequirementReference storeMethod.
-	requirementReferenceCodePresenter text:
-		aRequirementReference storeMethod sourceCode
+	| storeMethod |
+	aRequirementReference ifEmpty: [ 
+		requirementReferenceCodePresenter text: ''.
+		^ self ].
+	storeMethod := aRequirementReference first storeMethod.
+	requirementReferenceCodePresenter beForMethod: storeMethod.
+	requirementReferenceCodePresenter text: storeMethod sourceCode
 ]

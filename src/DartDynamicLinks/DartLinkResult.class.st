@@ -29,6 +29,12 @@ DartLinkResult >> link: anObject [
 	link := anObject
 ]
 
+{ #category : 'as yet unclassified' }
+DartLinkResult >> linkedRequirementReference [
+
+	^ self link linkedRequirementReference
+]
+
 { #category : 'initialization' }
 DartLinkResult >> metadata [
 
@@ -45,10 +51,4 @@ DartLinkResult >> object [
 DartLinkResult >> object: anObject [
 
 	object := anObject
-]
-
-{ #category : 'as yet unclassified' }
-DartLinkResult >> requirementReference [
-
-	^ self link linkedRequirementReference
 ]
