@@ -31,9 +31,9 @@ DartExample class >> links [
 	^ DartLinkRepository new
 		  federation: self federation;
 		  addLinkToRequirement: self req_0001_0001
-		  andBehavior: DartObjectExample >> #test1;
+		  andMethod: DartObjectExample >> #test1;
 		  addLinkToRequirement: self req_0001_0002
-		  andBehavior: DartObjectExample >> #test2;
+		  andMethod: DartObjectExample >> #test2;
 		  yourself
 ]
 

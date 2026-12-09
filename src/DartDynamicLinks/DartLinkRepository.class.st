@@ -13,25 +13,48 @@ Class {
 }
 
 { #category : 'actions' }
-DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: aBehaviour [
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aClass withSelector: aSelector [
 
 	^ self
 		  addLinkToRequirement: aRequirementReference
-		  andBehavior: aBehaviour
+		  andClass: aClass
+		  withSelector: aSelector
 		  withConfiguration: self defaultConfiguration
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: aBehaviour withConfiguration: aConfiguration [
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aClass withSelector: aSelector withConfiguration: aConfiguration [
 
-	| link |
+	| link method |
+	method := (aClass lookupSelector: aSelector) ifNil: [
+		          ^ Error new signal: 'No method found.' ].
+	aConfiguration traceCondition: [ :sender | sender class = aClass ].
 	link := DartLink new
 		        linkedRequirementReference: aRequirementReference;
-		        linkedBehavior: aBehaviour;
+		        linkedBehavior: method;
 		        configuration: aConfiguration;
 		        yourself.
 	self links add: link.
 	^ link
+]
+
+{ #category : 'actions' }
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andMethod: aMethod [
+
+	^ self
+		  addLinkToRequirement: aRequirementReference
+		  andMethod: aMethod
+		  withConfiguration: self defaultConfiguration
+]
+
+{ #category : 'actions' }
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andMethod: aMethod withConfiguration: aConfiguration [
+
+	^ self
+		  addLinkToRequirement: aRequirementReference
+		  andClass: aMethod methodClass
+		  withSelector: aMethod selector
+		  withConfiguration: aConfiguration
 ]
 
 { #category : 'adding' }

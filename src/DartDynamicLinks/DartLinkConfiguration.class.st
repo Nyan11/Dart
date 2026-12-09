@@ -6,7 +6,8 @@ Class {
 		'afterCodeExecution',
 		'beforeAssertion',
 		'afterAssertion',
-		'tracingReceiver'
+		'tracingReceiver',
+		'traceCondition'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
@@ -68,7 +69,8 @@ DartLinkConfiguration >> initialize [
 	afterAssertion := [ true ].
 	beforeCodeExecution := [ ].
 	afterCodeExecution := [ ].
-	tracingReceiver := true
+	tracingReceiver := true.
+	traceCondition := [ :_ | true ].
 ]
 
 { #category : 'as yet unclassified' }
@@ -93,4 +95,16 @@ DartLinkConfiguration >> traceBehaviorReceiver [
 DartLinkConfiguration >> traceBehaviorReturnValue [
 
 	tracingReceiver := false
+]
+
+{ #category : 'accessing' }
+DartLinkConfiguration >> traceCondition [
+
+	^ traceCondition
+]
+
+{ #category : 'accessing' }
+DartLinkConfiguration >> traceCondition: anObject [
+
+	traceCondition := anObject
 ]

@@ -37,12 +37,41 @@ DartLinkRepositoryTest >> tearDown [
 ]
 
 { #category : 'as yet unclassified' }
-DartLinkRepositoryTest >> testAddLinkToRequirementAndBehavior [
+DartLinkRepositoryTest >> testAddLinkToRequirementAndClassWithSelector [
+
+	| linkA linkB objectA objectB |
+	linkA := self repository
+		         addLinkToRequirement: self requirement
+		         andClass: DartMockUpObject
+		         withSelector: #testMethod.
+
+	linkB := self repository
+		         addLinkToRequirement: self requirement
+		         andClass: DartMockUpObjectSubclass
+		         withSelector: #testMethod.
+
+	self repository startTracing.
+	objectA := DartMockUpObject new.
+	objectA testMethod.
+	
+	self assert: self repository results size equals: 1.
+	self assert: self repository results first object equals: objectA.
+	
+	objectB := DartMockUpObjectSubclass new.
+	objectB testMethod.
+	
+	self assert: self repository results size equals: 2.
+	self assert: self repository results last object equals: objectB.
+	
+]
+
+{ #category : 'as yet unclassified' }
+DartLinkRepositoryTest >> testAddLinkToRequirementAndMethod [
 
 	| link |
 	link := self repository
 		        addLinkToRequirement: self requirement
-		        andBehavior: DartMockUpObject >> #testMethod.
+		        andMethod: DartMockUpObject >> #testMethod.
 	self assert: link linkedRequirementReference equals: self requirement.
 	self
 		assert: link linkedBehavior
@@ -56,7 +85,7 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndBehavior [
 ]
 
 { #category : 'as yet unclassified' }
-DartLinkRepositoryTest >> testAddLinkToRequirementAndBehaviorWithConfiguration [
+DartLinkRepositoryTest >> testAddLinkToRequirementAndMethodWithConfiguration [
 
 	| link configuration result |
 	configuration := DartLinkConfiguration new
@@ -78,13 +107,11 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndBehaviorWithConfiguration [
 		                 yourself.
 	link := self repository
 		        addLinkToRequirement: self requirement
-		        andBehavior: DartMockUpObject >> #testMethod
+		        andMethod: DartMockUpObject >> #testMethod
 		        withConfiguration: configuration.
 	self repository startTracing.
 	DartMockUpObject new testMethod.
-	self
-		assert: self repository results size
-		equals: 1.
+	self assert: self repository results size equals: 1.
 	result := self repository results first.
 	self assert: result object equals: 42.
 	self assert: (result metadata at: #a).
@@ -109,7 +136,7 @@ DartLinkRepositoryTest >> testResults [
 	| object |
 	self repository
 		addLinkToRequirement: requirement
-		andBehavior: DartMockUpObject >> #testMethod.
+		andMethod: DartMockUpObject >> #testMethod.
 
 	self repository startTracing.
 
