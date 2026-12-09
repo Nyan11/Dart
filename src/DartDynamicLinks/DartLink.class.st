@@ -4,7 +4,8 @@ Class {
 	#instVars : [
 		'linkedRequirementReference',
 		'linkedBehavior',
-		'configuration'
+		'configuration',
+		'linkedClass'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
@@ -32,6 +33,18 @@ DartLink >> linkedBehavior [
 DartLink >> linkedBehavior: anObject [
 
 	linkedBehavior := anObject
+]
+
+{ #category : 'accessing' }
+DartLink >> linkedClass [
+
+	^ linkedClass
+]
+
+{ #category : 'accessing' }
+DartLink >> linkedClass: anObject [
+
+	linkedClass := anObject
 ]
 
 { #category : 'accessing' }

@@ -28,10 +28,10 @@ DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aCla
 	| link method |
 	method := (aClass lookupSelector: aSelector) ifNil: [
 		          ^ Error new signal: 'No method found.' ].
-	aConfiguration traceCondition: [ :sender | sender class = aClass ].
 	link := DartLink new
 		        linkedRequirementReference: aRequirementReference;
 		        linkedBehavior: method;
+		        linkedClass: aClass;
 		        configuration: aConfiguration;
 		        yourself.
 	self links add: link.
