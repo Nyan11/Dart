@@ -178,7 +178,7 @@ DartAnalyzeUI >> updateSelectionWithResultPoV [
 	currentResults ifEmpty: [ ^ self ].
 
 	linkUI items: (currentResults collect: #link) removeDuplicates.
-	federationUI items: (currentResults collect: #requirementReference) removeDuplicates.
+	federationUI items: (currentResults collect: #linkedRequirementReference) removeDuplicates.
 	
 	linkUI selectFirst.
 	federationUI selectFirst
