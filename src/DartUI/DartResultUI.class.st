@@ -6,8 +6,8 @@ Class {
 		'selectionScriptPresenter',
 		'notebook'
 	],
-	#category : 'DartSpec',
-	#package : 'DartSpec'
+	#category : 'DartUI',
+	#package : 'DartUI'
 }
 
 { #category : 'layout' }

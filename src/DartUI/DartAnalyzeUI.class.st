@@ -11,8 +11,8 @@ Class {
 		'resultButton',
 		'pointOfView'
 	],
-	#category : 'DartSpec',
-	#package : 'DartSpec'
+	#category : 'DartUI',
+	#package : 'DartUI'
 }
 
 { #category : 'initialization' }
@@ -60,6 +60,22 @@ DartAnalyzeUI >> federationUI [
 DartAnalyzeUI >> federationUI: anObject [
 
 	federationUI := anObject
+]
+
+{ #category : 'initialization' }
+DartAnalyzeUI >> forLinks: aCollectionOfLinks [
+
+	| allResults |
+	linkUI items: aCollectionOfLinks.
+	federationUI items:
+		(aCollectionOfLinks collect: #linkedRequirementReference).
+	federationUI selectFirst.
+
+	allResults := (self linkRepository results select: [ :each |
+		               aCollectionOfLinks includes: each link ])
+		              removeDuplicates.
+	resultUI items: allResults.
+	allResults ifNotEmpty: [ resultUI selectFirst ]
 ]
 
 { #category : 'initialization' }

@@ -7,8 +7,8 @@ Class {
 		'listPresenter',
 		'linkRepository'
 	],
-	#category : 'DartSpec',
-	#package : 'DartSpec'
+	#category : 'DartUI',
+	#package : 'DartUI'
 }
 
 { #category : 'accessing' }

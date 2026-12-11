@@ -4,8 +4,8 @@ Class {
 	#instVars : [
 		'requirementReferenceCodePresenter'
 	],
-	#category : 'DartSpec',
-	#package : 'DartSpec'
+	#category : 'DartUI',
+	#package : 'DartUI'
 }
 
 { #category : 'layout' }
@@ -33,6 +33,9 @@ DartFederationUI >> itemsInRepository [
 { #category : 'initialization' }
 DartFederationUI >> listPresenterColumns [
 
+	self linkRepository ifNil: [ ^ { (SpStringTableColumn
+			   title: 'ID'
+			   evaluated: [ :item | item storeMethod selector ]) } ].
 	^ {
 		  (SpStringTableColumn
 			   title: 'ID'

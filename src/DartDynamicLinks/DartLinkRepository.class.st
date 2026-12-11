@@ -6,7 +6,8 @@ Class {
 		'backend',
 		'links',
 		'results',
-		'federation'
+		'federation',
+		'storeMethod'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
@@ -127,12 +128,18 @@ DartLinkRepository >> federation: anObject [
 { #category : 'initialization' }
 DartLinkRepository >> initialize [
 
+
+	| possibleStoreMethod |
 	super initialize.
 	instrumentationIsStarted := false.
 	links := OrderedCollection new.
 	results := OrderedCollection new.
 
-	self backend: self defaultBackendClass new
+	self backend: self defaultBackendClass new.
+	
+	possibleStoreMethod := thisContext sender sender method.
+	(possibleStoreMethod hasPragmaNamed: #DartRequirement) ifTrue: [
+		self storeMethod: possibleStoreMethod ]
 ]
 
 { #category : 'accessing' }
@@ -176,4 +183,23 @@ DartLinkRepository >> startTracing [
 DartLinkRepository >> stopTracing [
 
 	self backend stopTracing
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> storeMethod [
+
+	^ storeMethod
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> storeMethod: anObject [
+
+	storeMethod := anObject
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> title [
+
+	self storeMethod ifNil: [ ^ 'Link Repository' ].
+	^ self storeMethod methodClass name
 ]

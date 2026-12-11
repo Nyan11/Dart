@@ -4,8 +4,8 @@ Class {
 	#instVars : [
 		'linkCodePresenter'
 	],
-	#category : 'DartSpec',
-	#package : 'DartSpec'
+	#category : 'DartUI',
+	#package : 'DartUI'
 }
 
 { #category : 'layout' }
