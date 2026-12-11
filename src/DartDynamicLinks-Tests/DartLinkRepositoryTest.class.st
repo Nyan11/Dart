@@ -25,31 +25,57 @@ DartLinkRepositoryTest >> requirement [
 DartLinkRepositoryTest >> setUp [
 
 	super setUp.
-	repository := DartLinkRepository new
-		              backendClass: DartDynamicLinkMpBackend;
-		              yourself.
+	repository := DartLinkRepository new.
 	requirement := 'This is a requirement.'
 ]
 
 { #category : 'as yet unclassified' }
 DartLinkRepositoryTest >> tearDown [
 
-	repository stopDynamicTracing.
+	repository stopTracing.
 	super tearDown
 ]
 
 { #category : 'as yet unclassified' }
-DartLinkRepositoryTest >> testAddLinkToRequirementAndBehavior [
+DartLinkRepositoryTest >> testAddLinkToRequirementAndClassWithSelector [
+
+	| linkA linkB objectA objectB |
+	linkA := self repository
+		         addLinkToRequirement: self requirement
+		         andClass: DartMockUpObject
+		         withSelector: #testMethod.
+
+	linkB := self repository
+		         addLinkToRequirement: self requirement
+		         andClass: DartMockUpObjectSubclass
+		         withSelector: #testMethod.
+
+	self repository startTracing.
+	objectA := DartMockUpObject new.
+	objectA testMethod.
+	
+	self assert: self repository results size equals: 1.
+	self assert: self repository results first object equals: objectA.
+	
+	objectB := DartMockUpObjectSubclass new.
+	objectB testMethod.
+	
+	self assert: self repository results size equals: 2.
+	self assert: self repository results last object equals: objectB.
+	
+]
+
+{ #category : 'as yet unclassified' }
+DartLinkRepositoryTest >> testAddLinkToRequirementAndMethod [
 
 	| link |
 	link := self repository
 		        addLinkToRequirement: self requirement
-		        andBehavior: DartMockUpObject >> #testMethod.
+		        andMethod: DartMockUpObject >> #testMethod.
 	self assert: link linkedRequirementReference equals: self requirement.
 	self
 		assert: link linkedBehavior
 		equals: DartMockUpObject >> #testMethod.
-	self assert: link results isEmpty.
 	self assert: link configuration beforeCodeExecution value equals: nil.
 	self assert: link configuration afterCodeExecution value equals: nil.
 	self assert: link configuration beforeAssertion value.
@@ -59,10 +85,10 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndBehavior [
 ]
 
 { #category : 'as yet unclassified' }
-DartLinkRepositoryTest >> testAddLinkToRequirementAndBehaviorWithConfiguration [
+DartLinkRepositoryTest >> testAddLinkToRequirementAndMethodWithConfiguration [
 
 	| link configuration result |
-	configuration := DartDynamicLinkConfiguration new
+	configuration := DartLinkConfiguration new
 		                 beforeCodeExecution: [ :metadata :receiver :arguments |
 			                 metadata at: #a put: true ];
 		                 afterCodeExecution: [
@@ -81,12 +107,12 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndBehaviorWithConfiguration [
 		                 yourself.
 	link := self repository
 		        addLinkToRequirement: self requirement
-		        andBehavior: DartMockUpObject >> #testMethod
+		        andMethod: DartMockUpObject >> #testMethod
 		        withConfiguration: configuration.
-	self repository startDynamicTracing.
+	self repository startTracing.
 	DartMockUpObject new testMethod.
-	self assert: link results size equals: 1.
-	result := link results first.
+	self assert: self repository results size equals: 1.
+	result := self repository results first.
 	self assert: result object equals: 42.
 	self assert: (result metadata at: #a).
 	self assert: (result metadata at: #b).
@@ -98,9 +124,9 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndBehaviorWithConfiguration [
 DartLinkRepositoryTest >> testInstrumentationIsStarted [
 
 	self deny: self repository instrumentationIsStarted.
-	self repository startDynamicTracing.
+	self repository startTracing.
 	self assert: self repository instrumentationIsStarted.
-	self repository stopDynamicTracing.
+	self repository stopTracing.
 	self deny: self repository instrumentationIsStarted
 ]
 
@@ -108,21 +134,26 @@ DartLinkRepositoryTest >> testInstrumentationIsStarted [
 DartLinkRepositoryTest >> testResults [
 
 	| object |
-	
 	self repository
 		addLinkToRequirement: requirement
-		andBehavior: DartMockUpObject >> #testMethod.
+		andMethod: DartMockUpObject >> #testMethod.
 
-	self repository startDynamicTracing.
-	
+	self repository startTracing.
+
 	self assert: self repository results isEmpty.
 	object := DartMockUpObject new.
 	object testMethod.
 	self assert: self repository results size equals: 1.
 	self assert: self repository results first object equals: object.
 	self
-		assert: self repository results first requirementReference
+		assert: self repository results first linkedRequirementReference
 		equals: self requirement.
-	object testMethod; testMethod; testMethod; testMethod.
-	self assert: self repository results size equals: 5
+	object
+		testMethod;
+		testMethod;
+		testMethod;
+		testMethod.
+	self
+		assert: self repository results size
+		equals: 5
 ]

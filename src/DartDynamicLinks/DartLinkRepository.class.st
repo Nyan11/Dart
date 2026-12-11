@@ -2,98 +2,204 @@ Class {
 	#name : 'DartLinkRepository',
 	#superclass : 'Object',
 	#instVars : [
-		'dynamicLinks',
 		'instrumentationIsStarted',
-		'backendClass'
+		'backend',
+		'links',
+		'results',
+		'federation',
+		'storeMethod'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
 }
 
 { #category : 'actions' }
-DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: aBehaviour [
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aClass withSelector: aSelector [
 
 	^ self
 		  addLinkToRequirement: aRequirementReference
-		  andBehavior: aBehaviour
+		  andClass: aClass
+		  withSelector: aSelector
 		  withConfiguration: self defaultConfiguration
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> addLinkToRequirement: aRequirementReference andBehavior: aBehaviour withConfiguration: aConfiguration [
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aClass withSelector: aSelector withConfiguration: aConfiguration [
 
-	| link |
-	link := DartDynamicLink new
-		        backend: self backendClass new;
+	| link method |
+	method := (aClass lookupSelector: aSelector) ifNil: [
+		          ^ Error new signal: 'No method found.' ].
+	link := DartLink new
 		        linkedRequirementReference: aRequirementReference;
-		        linkedBehavior: aBehaviour;
+		        linkedBehavior: method;
+		        linkedClass: aClass;
 		        configuration: aConfiguration;
 		        yourself.
-	self dynamicLinks add: link.
-	self instrumentationIsStarted ifTrue: [ link startInstrumentation ].
+	self links add: link.
 	^ link
 ]
 
-{ #category : 'accessing' }
-DartLinkRepository >> backendClass [
+{ #category : 'actions' }
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andMethod: aMethod [
 
-	^ backendClass
+	^ self
+		  addLinkToRequirement: aRequirementReference
+		  andMethod: aMethod
+		  withConfiguration: self defaultConfiguration
+]
+
+{ #category : 'actions' }
+DartLinkRepository >> addLinkToRequirement: aRequirementReference andMethod: aMethod withConfiguration: aConfiguration [
+
+	^ self
+		  addLinkToRequirement: aRequirementReference
+		  andClass: aMethod methodClass
+		  withSelector: aMethod selector
+		  withConfiguration: aConfiguration
+]
+
+{ #category : 'adding' }
+DartLinkRepository >> addResult: aDartLinkResult [
+
+	self results add: aDartLinkResult
 ]
 
 { #category : 'accessing' }
-DartLinkRepository >> backendClass: anObject [
+DartLinkRepository >> backend [
 
-	backendClass := anObject
+	^ backend
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> backend: aDartLinkRepositoryBackend [
+
+	backend := aDartLinkRepositoryBackend.
+	aDartLinkRepositoryBackend linkRepository: self.
+]
+
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> behaviorDictionary [
+
+	| dictionary |
+	dictionary := Dictionary new.
+	self links do: [ :link |
+		dictionary at: link linkedBehavior ifPresent: [ :col | col add: link ] ifAbsentPut: [ OrderedCollection with: link ].
+	].
+	^ dictionary
+]
+
+{ #category : 'initialization' }
+DartLinkRepository >> defaultBackendClass [
+
+	^ DartDynamicLinkMpBackend
 ]
 
 { #category : 'actions' }
 DartLinkRepository >> defaultConfiguration [
 
-	^ DartDynamicLinkConfiguration new
+	^ DartLinkConfiguration new
 ]
 
 { #category : 'as yet unclassified' }
-DartLinkRepository >> dynamicLinks [
+DartLinkRepository >> documentDictionary [
 
-	^ dynamicLinks
+	| dictionary |
+	dictionary := Dictionary new.
+	self federation requirementReferences do: [ :req |
+			dictionary
+				at: req documentReference
+				ifPresent: [ :col | col add: req ]
+				ifAbsentPut: [ OrderedCollection with: req ] ].
+	^ dictionary
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> federation [
+
+	^ federation
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> federation: anObject [
+
+	federation := anObject
 ]
 
 { #category : 'initialization' }
 DartLinkRepository >> initialize [
 
+
+	| possibleStoreMethod |
 	super initialize.
-	dynamicLinks := OrderedCollection new.
-	instrumentationIsStarted := false
+	instrumentationIsStarted := false.
+	links := OrderedCollection new.
+	results := OrderedCollection new.
+
+	self backend: self defaultBackendClass new.
+	
+	possibleStoreMethod := thisContext sender sender method.
+	(possibleStoreMethod hasPragmaNamed: #DartRequirement) ifTrue: [
+		self storeMethod: possibleStoreMethod ]
 ]
 
 { #category : 'accessing' }
 DartLinkRepository >> instrumentationIsStarted [
 
-	^ instrumentationIsStarted
+	^ self backend instrumentationIsStarted
 ]
 
-{ #category : 'accessing' }
-DartLinkRepository >> instrumentationIsStarted: anObject [
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> links [
 
-	instrumentationIsStarted := anObject
+	^ links
 ]
 
-{ #category : 'accessing' }
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> objectDictionary [
+
+	| dictionary |
+	dictionary := Dictionary new.
+	self results do: [ :result |
+			dictionary
+				at: result object
+				ifPresent: [ :col | col add: result ]
+				ifAbsentPut: [ OrderedCollection with: result ] ].
+	^ dictionary
+]
+
+{ #category : 'initialization' }
 DartLinkRepository >> results [
 
-	^ self dynamicLinks flatCollect: [ :each | each results ]
+	^ results
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> startDynamicTracing [
+DartLinkRepository >> startTracing [
 
-	self instrumentationIsStarted: true.
-	self dynamicLinks do: [ :l | l startDynamicTracing ]
+	self backend startTracing
 ]
 
 { #category : 'actions' }
-DartLinkRepository >> stopDynamicTracing [
+DartLinkRepository >> stopTracing [
 
-	self instrumentationIsStarted: false.
-	self dynamicLinks do: [ :l | l stopDynamicTracing ]
+	self backend stopTracing
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> storeMethod [
+
+	^ storeMethod
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> storeMethod: anObject [
+
+	storeMethod := anObject
+]
+
+{ #category : 'accessing' }
+DartLinkRepository >> title [
+
+	self storeMethod ifNil: [ ^ 'Link Repository' ].
+	^ self storeMethod methodClass name
 ]
