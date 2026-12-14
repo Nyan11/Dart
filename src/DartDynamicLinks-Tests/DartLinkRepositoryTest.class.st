@@ -53,16 +53,16 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndClassWithSelector [
 	self repository startTracing.
 	objectA := DartMockUpObject new.
 	objectA testMethod.
-	
+
 	self assert: self repository results size equals: 1.
 	self assert: self repository results first object equals: objectA.
-	
+
 	objectB := DartMockUpObjectSubclass new.
 	objectB testMethod.
-	
-	self assert: self repository results size equals: 2.
-	self assert: self repository results last object equals: objectB.
-	
+
+	self assert: self repository results size equals: 3.
+	self assert: (self repository results at: 2) object equals: objectB.
+	self assert: (self repository results at: 3) object equals: objectB
 ]
 
 { #category : 'as yet unclassified' }

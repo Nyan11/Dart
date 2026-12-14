@@ -16,5 +16,6 @@ DartBrowserAnnotationContext >> describes: aBrowserContext [
 		                       p method valueWithReceiver:
 			                       p method methodClass ].
 	currentClass := aBrowserContext lastSelectedClass.
-	^ allLinkRepositories anySatisfy: [ :repo | repo links anySatisfy: [ :link | link linkedClass = currentClass ] ].
+	^ allLinkRepositories anySatisfy: [ :repo |
+		  repo links anySatisfy: [ :link | link linkedClass = currentClass ] ]
 ]

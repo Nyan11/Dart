@@ -70,7 +70,7 @@ DartLinkConfiguration >> initialize [
 	beforeCodeExecution := [ ].
 	afterCodeExecution := [ ].
 	tracingReceiver := true.
-	self traceExactClass
+	self traceSubclasses
 ]
 
 { #category : 'as yet unclassified' }
@@ -114,5 +114,5 @@ DartLinkConfiguration >> traceExactClass [
 DartLinkConfiguration >> traceSubclasses [
 
 	traceCondition := [ :link :receiver |
-	                    receiver class inheritsFrom: link linkedClass ]
+	                  receiver class = link linkedClass or: [ receiver class inheritsFrom: link linkedClass ] ]
 ]
