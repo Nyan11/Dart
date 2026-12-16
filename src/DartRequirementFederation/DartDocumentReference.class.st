@@ -2,8 +2,7 @@ Class {
 	#name : 'DartDocumentReference',
 	#superclass : 'Object',
 	#instVars : [
-		'file',
-		'documentNumber'
+		'file'
 	],
 	#category : 'DartRequirementFederation',
 	#package : 'DartRequirementFederation'
@@ -25,6 +24,12 @@ DartDocumentReference >> collectRequirements: aDartRequirementsCollector [
 	^ aDartRequirementsCollector
 		  documentReference: self;
 		  collectRequirements
+]
+
+{ #category : 'accessing' }
+DartDocumentReference >> contents [
+
+	^ self file contents
 ]
 
 { #category : 'accessing' }

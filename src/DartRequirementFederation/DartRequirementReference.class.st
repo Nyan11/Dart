@@ -6,7 +6,8 @@ Class {
 		'requirementCollector',
 		'documentReference',
 		'requirementNumber',
-		'storeMethod'
+		'storeMethod',
+		'validation'
 	],
 	#category : 'DartRequirementFederation',
 	#package : 'DartRequirementFederation'
@@ -74,6 +75,12 @@ DartRequirementReference >> isRequirementReference [
 	^ true
 ]
 
+{ #category : 'testing' }
+DartRequirementReference >> isRequirementValidated [
+
+	^ self validation isNotNil
+]
+
 { #category : 'accessing' }
 DartRequirementReference >> requirementCollector [
 
@@ -98,6 +105,41 @@ DartRequirementReference >> requirementNumber: anObject [
 	requirementNumber := anObject
 ]
 
+{ #category : 'sav' }
+DartRequirementReference >> saveName [
+
+	| documentRequirementString requirementNumberString |
+	requirementNumberString := '0000'
+	                           , self requirementNumber printString
+		                           last: 4.
+	documentRequirementString := '0000'
+	                             ,
+	                             self documentReference documentNumber
+		                             printString last: 4.
+	^ 'req_<1s>_<2s>'
+		  expandMacrosWith: documentRequirementString
+		  with: requirementNumberString
+]
+
+{ #category : 'as yet unclassified' }
+DartRequirementReference >> saveOn: aClass [
+
+	| body |
+	aClass isClass ifFalse: [
+		^ Error signal: 'Class needed but not provided.' ].
+	body := '<1s><r><r><t>%<DartRequirement><r><t>^ <2s>'
+		        expandMacrosWith: self saveName
+		        with: (Stash new serialize: self).
+	SystemAnnouncer uniqueInstance unsubscribe: self.
+	SystemAnnouncer uniqueInstance weak
+		when: MethodAdded , MethodModified , MethodRemoved
+		send: #methodChanged:
+		to: self.
+	aClass classSide
+		compile: body
+		classified: #'generated-requirement-reference'
+]
+
 { #category : 'accessing' }
 DartRequirementReference >> storeMethod [
 
@@ -108,4 +150,18 @@ DartRequirementReference >> storeMethod [
 DartRequirementReference >> storeMethod: anObject [
 
 	storeMethod := anObject
+]
+
+{ #category : 'accessing' }
+DartRequirementReference >> unvalidate [
+
+	validation := nil.
+	self storeIn: self storeMethod methodClass instanceSide.
+]
+
+{ #category : 'accessing' }
+DartRequirementReference >> validate [
+
+	validation := DartRequirementValidation new.
+	self storeIn: self storeMethod methodClass instanceSide.
 ]
