@@ -2,8 +2,9 @@ Class {
 	#name : 'DartDynamicLinkMpHandler',
 	#superclass : 'MpHandler',
 	#instVars : [
-		'dynamicLink',
-		'pendingResults'
+		'links',
+		'pendingResults',
+		'linkRepository'
 	],
 	#category : 'DartDynamicLinks-MethodProxies',
 	#package : 'DartDynamicLinks-MethodProxies'
@@ -12,64 +13,75 @@ Class {
 { #category : 'evaluating' }
 DartDynamicLinkMpHandler >> afterExecutionWithReceiver: receiver arguments: args returnValue: value [
 
+	self links do: [ :each |
+			self
+				afterExecutionWithReceiver: receiver
+				arguments: args
+				returnValue: value
+				link: each ].
+	^ value
+]
+
+{ #category : 'evaluating' }
+DartDynamicLinkMpHandler >> afterExecutionWithReceiver: receiver arguments: args returnValue: value link: aLink [
+
 	| result |
-	result := self pendingResults at: receiver.
+	(aLink configuration traceCondition value: aLink value: receiver) ifFalse: [ ^ false ].
+	result := self pendingResults at: aLink.
 	result metadata at: #afterExecutionTime put: DateAndTime now.
 	result metadata
 		at: #afterExecutionAssertion
-		put: (self dynamicLink configuration afterAssertion
-				 valueWithEnoughArguments: {
-						 result metadata.
-						 receiver.
-						 args.
-						 value }).
-	self dynamicLink configuration afterCodeExecution
-		valueWithEnoughArguments: {
-				result metadata.
-				receiver.
-				args.
-				value }.
-	self dynamicLink configuration isTracingReceiver
+		put:
+			(aLink configuration afterAssertion valueWithEnoughArguments: {
+					 result metadata.
+					 receiver.
+					 args.
+					 value }).
+	aLink configuration afterCodeExecution valueWithEnoughArguments: {
+			result metadata.
+			receiver.
+			args.
+			value }.
+	aLink configuration isTracingReceiver
 		ifTrue: [ result object: receiver ]
 		ifFalse: [ result object: value ].
-	self dynamicLink addResult: result.
-	self pendingResults removeKey: receiver.
+	self linkRepository addResult: result.
+	self pendingResults removeKey: aLink.
 	^ value
 ]
 
 { #category : 'evaluating' }
 DartDynamicLinkMpHandler >> beforeExecutionWithReceiver: receiver arguments: args [
 
+	self links do: [ :each |
+		self
+			beforeExecutionWithReceiver: receiver
+			arguments: args
+			link: each ].
+	
+]
+
+{ #category : 'evaluating' }
+DartDynamicLinkMpHandler >> beforeExecutionWithReceiver: receiver arguments: args link: aLink [
+
 	| result |
-	result := DartDynamicLinkExecutionResult new
-		          dynamicLink: self dynamicLink;
+	(aLink configuration traceCondition value: aLink value: receiver) ifFalse: [ ^ false ].
+	result := DartLinkResult new
+		          link: aLink;
 		          yourself.
-	self pendingResults at: receiver put: result.
+	self pendingResults at: aLink put: result.
 	result metadata
 		at: #beforeExecutionTime put: DateAndTime now;
 		at: #beforeExecutionAssertion
-		put: (self dynamicLink configuration beforeAssertion
-				 valueWithEnoughArguments: {
+		put:
+			(aLink configuration beforeAssertion valueWithEnoughArguments: {
 						 result metadata.
 						 receiver.
 						 args }).
-	self dynamicLink configuration beforeCodeExecution
-		valueWithEnoughArguments: {
-				result metadata.
-				receiver.
-				args }
-]
-
-{ #category : 'accessing' }
-DartDynamicLinkMpHandler >> dynamicLink [
-
-	^ dynamicLink
-]
-
-{ #category : 'accessing' }
-DartDynamicLinkMpHandler >> dynamicLink: anObject [
-
-	dynamicLink := anObject
+	aLink configuration beforeCodeExecution valueWithEnoughArguments: {
+			result metadata.
+			receiver.
+			args }
 ]
 
 { #category : 'initialization' }
@@ -77,6 +89,30 @@ DartDynamicLinkMpHandler >> initialize [
 
 	super initialize.
 	pendingResults := IdentityDictionary new
+]
+
+{ #category : 'accessing' }
+DartDynamicLinkMpHandler >> linkRepository [
+
+	^ linkRepository
+]
+
+{ #category : 'accessing' }
+DartDynamicLinkMpHandler >> linkRepository: anObject [
+
+	linkRepository := anObject
+]
+
+{ #category : 'accessing' }
+DartDynamicLinkMpHandler >> links [
+
+	^ links
+]
+
+{ #category : 'accessing' }
+DartDynamicLinkMpHandler >> links: anObject [
+
+	links := anObject
 ]
 
 { #category : 'accessing' }
