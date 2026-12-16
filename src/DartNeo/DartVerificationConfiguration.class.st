@@ -38,6 +38,12 @@ DartVerificationConfiguration >> isContextValid: aDartVerificaiton [
 ]
 
 { #category : 'accessing' }
+DartVerificationConfiguration >> isDefaultConfiguration [
+
+	^ self shouldTraceSubclasses 
+]
+
+{ #category : 'accessing' }
 DartVerificationConfiguration >> shouldTraceSubclasses [
 
 	^ shouldTraceSubclasses

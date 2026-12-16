@@ -77,7 +77,7 @@ DartBrowserPresenterNeo >> initializePresenters [
 					                              linksForRequirement: req.
 				                     linksTable items: links.
 				                     resultsTable items:
-						                     (self repository resultsForRequirement: req) ];
+						                     (self repository verificationsForRequirement: req) ];
 		                     yourself.
 	requirementCode := self newCode.
 	notebook := self newNotebook.
@@ -116,11 +116,16 @@ DartBrowserPresenterNeo >> linkContextMenu [
 
 	^ SpMenuPresenter new addGroup: [ :group |
 			  group
+			addItem: [ :item |
+						  item
+							  name: 'Inspect';
+							  icon: (self iconNamed: #inspect);
+							  action: [ self linksTable selectedItem inspect ] ];
 				  addItem: [ :item |
 						  item
-							  name: 'Browse link definition';
+							  name: 'Browse link saving method';
 							  icon: (self iconNamed: #nautilus);
-							  action: [ self repository saveMethod browse ] ];
+							  action: [ self linksTable selectedItem saveMethod browse ] ];
 				  addItem: [ :item |
 						  item
 							  name: 'Browse link method';
@@ -171,15 +176,15 @@ DartBrowserPresenterNeo >> requirementColumns [
 					    ifTrue: [
 							    (self repository isRequirementVerified: req)
 								    ifTrue: [ self iconNamed: #testGreen ]
-								    ifFalse: [ self iconNamed: #testYellow ] ]
-					    ifFalse: [ self iconNamed: #testNotRun ] ]) width: 25).
+								    ifFalse: [ self iconNamed: #testNotRun ] ]
+					    ifFalse: [ self iconNamed: #blank ] ]) width: 25).
 		  ((SpStringTableColumn
 			    title: 'Requirement'
 			    evaluated: [ :req | req saveMethod printString ])
 			   displayColor: [ :req |
 					   (self repository links anySatisfy: [ :link |
-								    link requirement = req and: [
-										    link linkedClass = self currentClass ] ])
+							    link requirement = req and: [
+									    link linkedClass = self currentClass ] ])
 						   ifTrue: [ self theme textColor ]
 						   ifFalse: [ self theme lineNumberColor ] ];
 			   sortFunction:
@@ -193,7 +198,7 @@ DartBrowserPresenterNeo >> requirementColumns [
 									     ifTrue: [ self iconNamed: #thumbsUp ]
 									     ifFalse: [ self iconNamed: #thumbsDown ] ]) width: 30).
 					   (SpImageTableColumn new evaluated: [ :req |
-								    (self repository resultsForRequirement: req)
+								    (self repository verificationsForRequirement: req)
 									    ifNotEmpty: [ :verif |
 										    verif last dateAndTime printString ]
 									    ifEmpty: [ '--' ] ]) }).

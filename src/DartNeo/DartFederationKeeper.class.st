@@ -4,13 +4,14 @@ Class {
 	#instVars : [
 		'links',
 		'requirements',
-		'verifications'
+		'verifications',
+		'codeInstrumentation'
 	],
 	#classInstVars : [
 		'repository'
 	],
-	#category : '_UnpackagedPackage',
-	#package : '_UnpackagedPackage'
+	#category : 'DartNeo',
+	#package : 'DartNeo'
 }
 
 { #category : 'as yet unclassified' }
@@ -85,18 +86,18 @@ DartFederationKeeper >> addRequirements: aCollection [
 ]
 
 { #category : 'adding' }
-DartFederationKeeper >> addResult: aResult [
+DartFederationKeeper >> addVerification: aVerification [
 
-	self results add: aResult
+	self verifications add: aVerification
 ]
 
-{ #category : 'adding' }
-DartFederationKeeper >> addResults: aCollection [
+{ #category : 'accessing' }
+DartFederationKeeper >> codeInstrumentation [
 
-	aCollection do: [ :res | self addResult: res ]
+	^ codeInstrumentation
 ]
 
-{ #category : 'adding' }
+{ #category : 'code generation' }
 DartFederationKeeper >> createLinkWithRequirement: aDartRequirement withClass: aClass withSelector: aString [
 
 	DartLinkNeo new
@@ -106,20 +107,20 @@ DartFederationKeeper >> createLinkWithRequirement: aDartRequirement withClass: a
 		saveOn: self class
 ]
 
-{ #category : 'adding' }
+{ #category : 'finalization' }
 DartFederationKeeper >> finalize [
 
 	SystemAnnouncer uniqueInstance unsubscribe: self.
-
+	self stopCodeInstrumentation
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'finding/searching' }
 DartFederationKeeper >> findLink: aDartLink [
 
 	^ self findLink: aDartLink ifNotFound: [ Error new signal: 'Link not in repository.' ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'finding/searching' }
 DartFederationKeeper >> findLink: aDartLink ifNotFound: aBlock [
 
 	(self links select: [ :link | link isSimilarTo: aDartLink ])
@@ -127,7 +128,7 @@ DartFederationKeeper >> findLink: aDartLink ifNotFound: aBlock [
 		ifNotEmpty: [ :col | ^ col first ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'finding/searching' }
 DartFederationKeeper >> findRequirement: aDartRequirement [
 
 	^ self
@@ -135,7 +136,7 @@ DartFederationKeeper >> findRequirement: aDartRequirement [
 		  ifNotFound: [ Error new signal: 'Requqirement not in repository.' ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'finding/searching' }
 DartFederationKeeper >> findRequirement: aDartLink ifNotFound: aBlock [
 
 	(self requirements select: [ :req | req isSimilarTo: aDartLink ])
@@ -147,6 +148,8 @@ DartFederationKeeper >> findRequirement: aDartLink ifNotFound: aBlock [
 DartFederationKeeper >> initialize [
 
 	super initialize.
+
+	codeInstrumentation := DartCodeInstrumentation new repository: self; yourself.
 
 	requirements := OrderedCollection new.
 	links := OrderedCollection new.
@@ -167,6 +170,12 @@ DartFederationKeeper >> initialize [
 		to: self
 ]
 
+{ #category : 'instrumentation' }
+DartFederationKeeper >> isCodeInstrumented [
+
+	^ self codeInstrumentation isStarted
+]
+
 { #category : 'testing' }
 DartFederationKeeper >> isRequirementLinked: aDartRequirement [
 
@@ -177,7 +186,7 @@ DartFederationKeeper >> isRequirementLinked: aDartRequirement [
 { #category : 'testing' }
 DartFederationKeeper >> isRequirementVerified: aRequirement [
 
-	^ self results anySatisfy: [ :result |
+	^ self verifications anySatisfy: [ :result |
 		  result requirement isSimilarTo: aRequirement ]
 ]
 
@@ -187,46 +196,53 @@ DartFederationKeeper >> links [
 	^ links
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'finding/searching' }
 DartFederationKeeper >> linksForClass: aClass [ 
 
 	^ self links select: [:link | link methodClass = aClass ].
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'finding/searching' }
 DartFederationKeeper >> linksForRequirement: aRequirement [
 
 	^ self links select: [ :link | link requirement isSimilarTo: aRequirement ]
 ]
 
-{ #category : 'testing' }
+{ #category : 'system annoucements' }
 DartFederationKeeper >> methodAdded: anEvent [
 
-	(anEvent method hasPragmaNamed: #DartLink) ifTrue: [ self addLink: (anEvent method valueWithReceiver: self class) ].
-	(anEvent method hasPragmaNamed: #DartRequirement) ifTrue: [ self addRequirement: (anEvent method valueWithReceiver: self class) ].
-	(self linksForClass: anEvent method methodClass) do: [ :each | each updateMethod ].
-	
+	(anEvent method hasPragmaNamed: #DartLink) ifTrue: [
+		self addLink: (anEvent method valueWithReceiver: self class) ].
+	(anEvent method hasPragmaNamed: #DartRequirement) ifTrue: [
+		self addRequirement: (anEvent method valueWithReceiver: self class) ].
+	(self linksForClass: anEvent method methodClass) do: [ :each |
+		each updateLink ]
 ]
 
-{ #category : 'testing' }
+{ #category : 'system annoucements' }
 DartFederationKeeper >> methodModified: anEvent [
 
 	(anEvent oldMethod hasPragmaNamed: #DartLink) ifTrue: [
-		| old new |
-		old := (anEvent oldMethod valueWithReceiver: self class).
-		new := (anEvent method valueWithReceiver: self class).
-		(old isSimilarTo: new) ifTrue: [ (self findLink: new) updateMethod ] ifFalse: [  self removeLink: old. self addLink: new ].
-		 ].
+			| old new |
+			old := anEvent oldMethod valueWithReceiver: self class.
+			new := anEvent method valueWithReceiver: self class.
+			(old isSimilarTo: new)
+				ifTrue: [ (self findLink: new) updateLinkWith: new ]
+				ifFalse: [
+						self removeLink: old.
+						self addLink: new ] ].
 	(anEvent oldMethod hasPragmaNamed: #DartRequirement) ifTrue: [
-		| old new |
-		old := (anEvent oldMethod valueWithReceiver: self class).
-		new := (anEvent method valueWithReceiver: self class).
-		(old isSimilarTo: new) ifFalse: [  self removeRequirement: old. self addRequirement: new ]. ].
+			| old new |
+			old := anEvent oldMethod valueWithReceiver: self class.
+			new := anEvent method valueWithReceiver: self class.
+			(old isSimilarTo: new) ifFalse: [
+					self removeRequirement: old.
+					self addRequirement: new ] ].
 	(self linksForClass: anEvent method methodClass) do: [ :each |
-		each updateMethod ]
+		each updateLink ]
 ]
 
-{ #category : 'testing' }
+{ #category : 'system annoucements' }
 DartFederationKeeper >> methodRemoved: anEvent [
 
 	(anEvent method hasPragmaNamed: #DartLink) ifTrue: [
@@ -235,7 +251,7 @@ DartFederationKeeper >> methodRemoved: anEvent [
 		self removeRequirement:
 			(anEvent method valueWithReceiver: self class) ifNotFound: [  ] ].
 	(self linksForClass: anEvent method methodClass) do: [ :each |
-		each updateMethod ]
+		each updateLink ]
 ]
 
 { #category : 'removing' }
@@ -252,7 +268,7 @@ DartFederationKeeper >> removeLink: aDartLink ifNotFound: aBlock [
 	| link |
 	link := self findLink: aDartLink ifNotFound: [ ^ aBlock value ].
 	self links remove: link.
-	self results removeAll: (self resultsForLink: link)
+	self verifications removeAll: (self verificationsForLink: link)
 ]
 
 { #category : 'removing' }
@@ -279,21 +295,33 @@ DartFederationKeeper >> requirements [
 	^ requirements
 ]
 
+{ #category : 'instrumentation' }
+DartFederationKeeper >> startCodeInstrumentation [
+
+	self codeInstrumentation startCodeInstrumentation
+]
+
+{ #category : 'instrumentation' }
+DartFederationKeeper >> stopCodeInstrumentation [
+
+	self codeInstrumentation stopCodeInstrumentation
+]
+
 { #category : 'accessing' }
-DartFederationKeeper >> results [
+DartFederationKeeper >> verifications [
 
-	^ results
+	^ verifications
 ]
 
-{ #category : 'as yet unclassified' }
-DartFederationKeeper >> resultsForLink: aDartLink [
+{ #category : 'finding/searching' }
+DartFederationKeeper >> verificationsForLink: aDartLink [
 
-	^ self results select: [ :each | each link isSimilarTo: aDartLink ].
+	^ self verifications select: [ :each | each link isSimilarTo: aDartLink ].
 ]
 
-{ #category : 'as yet unclassified' }
-DartFederationKeeper >> resultsForRequirement: aRequirement [
+{ #category : 'finding/searching' }
+DartFederationKeeper >> verificationsForRequirement: aRequirement [
 
-	^ self results select: [ :result |
+	^ self verifications select: [ :result |
 		  result requirement isSimilarTo: aRequirement ]
 ]

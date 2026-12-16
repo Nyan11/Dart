@@ -96,6 +96,13 @@ DartRequirement >> stashAccessors [
 ]
 
 { #category : 'accessing' }
+DartRequirement >> validate [
+
+	validation := DartValidation new.
+	self saveOn: self saveMethod methodClass instanceSide
+]
+
+{ #category : 'accessing' }
 DartRequirement >> validation [
 
 	^ validation

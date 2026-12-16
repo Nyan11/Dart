@@ -5,11 +5,19 @@ Class {
 		'requirement',
 		'method',
 		'methodSelector',
-		'methodClass'
+		'methodClass',
+		'verificationConfiguration'
 	],
 	#category : 'DartNeo',
 	#package : 'DartNeo'
 }
+
+{ #category : 'accessing' }
+DartLinkNeo >> initialize [
+
+	super initialize.
+	verificationConfiguration := DartVerificationConfiguration new
+]
 
 { #category : 'testing' }
 DartLinkNeo >> isSimilarTo: aDartLinkNeo [
@@ -41,7 +49,7 @@ DartLinkNeo >> methodClass [
 DartLinkNeo >> methodClass: anObject [
 
 	methodClass := anObject.
-	self updateMethod
+	self updateLink
 ]
 
 { #category : 'accessing' }
@@ -54,7 +62,7 @@ DartLinkNeo >> methodSelector [
 DartLinkNeo >> methodSelector: anObject [
 
 	methodSelector := anObject.
-	self updateMethod
+	self updateLink
 ]
 
 { #category : 'accessing' }
@@ -88,15 +96,18 @@ DartLinkNeo >> savePragma [
 DartLinkNeo >> stashAccessors [
 
 	<stashAccessors>
-	^ {
-		  #methodClass.
-		  #methodSelector.
-		  [ :link | 'requirement: self <1s>' expandMacrosWith: link requirement saveName ]
-			onlySetOnStash. }
+	| accessors |
+	accessors := OrderedCollection new.
+	accessors add: #methodClass.
+	accessors add: #methodSelector.
+	accessors add: [ :link |
+		'requirement: self <1s>' expandMacrosWith: link requirement saveName ]
+			onlySetOnStash.
+	^ accessors
 ]
 
 { #category : 'as yet unclassified' }
-DartLinkNeo >> updateMethod [
+DartLinkNeo >> updateLink [
 
 	| findMethod |
 	self methodClass ifNil: [ ^ self ].
@@ -105,4 +116,23 @@ DartLinkNeo >> updateMethod [
 		               self methodSelector asSymbol) ifNil: [
 		              ^ Error new signal: 'No method found.' ].
 	self method: findMethod
+]
+
+{ #category : 'as yet unclassified' }
+DartLinkNeo >> updateLinkWith: aLink [
+
+	self updateLink.
+	self verificationConfiguration: aLink verificationConfiguration
+]
+
+{ #category : 'accessing' }
+DartLinkNeo >> verificationConfiguration [
+
+	^ verificationConfiguration
+]
+
+{ #category : 'accessing' }
+DartLinkNeo >> verificationConfiguration: anObject [
+
+	verificationConfiguration := anObject
 ]

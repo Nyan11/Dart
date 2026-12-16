@@ -11,12 +11,23 @@ Class {
 { #category : 'initialization' }
 DartSaveableObject >> initialize [
 
-	| possibleSaveMethod |
 	super initialize.
+	self initializeSaveMethod.
+]
 
-	possibleSaveMethod := thisContext sender sender method.
-	(possibleSaveMethod hasPragmaNamed: self savePragma) ifTrue: [
-		self saveMethod: possibleSaveMethod ]
+{ #category : 'initialization' }
+DartSaveableObject >> initializeSaveMethod [
+
+	| possibleSaveMethod context |
+	context := thisContext.
+	self flag: #TODO. "Not cool method for finding the source method."
+	1 to: 20 do: [ :i |
+			context sender ifNil: [ ^ self ].
+			possibleSaveMethod := context sender method.
+			(possibleSaveMethod hasPragmaNamed: self savePragma) ifTrue: [
+					self saveMethod: possibleSaveMethod.
+					^ self ].
+			context := context sender ]
 ]
 
 { #category : 'as yet unclassified' }
