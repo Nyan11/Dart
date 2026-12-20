@@ -20,24 +20,12 @@ BaselineOfDart >> baseline: spec [
 
 			"Federation of Requirement"
 			spec
-				package: 'DartRequirementFederation';
-				package: 'DartRequirementFederation-Serialization'
-				with: [ spec requires: #( 'DartRequirementFederation' ) ];
-				package: 'DartRequirementFederation-Tests' with: [
+				package: 'Dart';
+				package: 'Dart-Tests' with: [
 						spec requires:
-								#( 'DartRequirementFederation' 'DartRequirementFederation-Serialization' ) ].
-
-			"Dynamic Links"
+								#( 'Dart' ) ].
 			spec
-				package: 'DartDynamicLinks';
-				package: 'DartDynamicLinks-MethodProxies'
-				with: [ spec requires: #( 'DartDynamicLinks' 'MethodProxies' ) ];
-				package: 'DartDynamicLinks-Tests' with: [
-						spec requires:
-								#( 'DartDynamicLinks' 'DartDynamicLinks-MethodProxies' ) ].
-
-			spec
-				group: 'Core' with: #( 'RequirementFederation'
+				group: 'Core' with: #( 'Dart' 'Dart-Tests'
 					   'DynamicLinks' );
 				group: 'DynamicLinks'
 				with: #( 'DartDynamicLinks' 'DartDynamicLinks-MethodProxies'
