@@ -42,7 +42,7 @@ DartRequirement >> isSimilarTo: aRequirement [
 DartRequirement >> saveName [
 
 	| sourceString requirementNumberString |
-	requirementNumberString := self uuid asLowercase copyReplaceAll: '-' with: '' ..
+	requirementNumberString := self uuid asString asLowercase copyReplaceAll: '-' with: '' ..
 	sourceString := self source saveName.
 	^ 'req_<1s>_<2s>'
 		  expandMacrosWith: sourceString

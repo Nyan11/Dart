@@ -50,16 +50,16 @@ DartClassIsLinkedRule >> links: anObject [
 { #category : 'accessing' }
 DartClassIsLinkedRule >> rationale [
 
-	^ ('I''m linked to <1s> requirement(s)' expandMacrosWith:
-		   self links size printString) , ('' join:
-		  (self links collect: [ :each |
-			   '<r><1s>' expandMacrosWith:
-				   each requirement saveMethod printString ]))
+	^ ('I have <1s> link(s) to Dart''s requirements' expandMacrosWith:
+		   self links size printString)
+	  , ('' join: (self links collect: [ :each |
+				    '<r><1s>' expandMacrosWith:
+					    each requirement saveMethod printString ]))
 ]
 
 { #category : 'accessing' }
 DartClassIsLinkedRule >> ruleName [
 
-	^ 'I''m linked to <1s> requirement(s)' expandMacrosWith:
+	^ 'I have <1s> link(s) to Dart''s requirements' expandMacrosWith:
 		  self links size printString
 ]

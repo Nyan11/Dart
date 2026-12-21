@@ -244,6 +244,7 @@ DartRepository >> linksForRequirement: aRequirement [
 { #category : 'system annoucements' }
 DartRepository >> methodAdded: anEvent [
 
+	(self class includesPackages includes: anEvent method methodClass package) ifFalse: [ ^ self ].
 	(anEvent method hasPragmaNamed: #DartLink) ifTrue: [
 		self addLink: (anEvent method valueWithReceiver: self class) ].
 	(anEvent method hasPragmaNamed: #DartRequirement) ifTrue: [
@@ -255,6 +256,8 @@ DartRepository >> methodAdded: anEvent [
 { #category : 'system annoucements' }
 DartRepository >> methodModified: anEvent [
 
+	(self class includesPackages includes:
+		 anEvent method methodClass package) ifFalse: [ ^ self ].
 	(anEvent oldMethod hasPragmaNamed: #DartLink) ifTrue: [
 			| old new |
 			old := anEvent oldMethod valueWithReceiver: self class.
@@ -278,11 +281,16 @@ DartRepository >> methodModified: anEvent [
 { #category : 'system annoucements' }
 DartRepository >> methodRemoved: anEvent [
 
+	(self class includesPackages includes:
+		 anEvent method methodClass package) ifFalse: [ ^ self ].
 	(anEvent method hasPragmaNamed: #DartLink) ifTrue: [
-		self removeLink: (anEvent method valueWithReceiver: self class) ifNotFound: [  ] ].
+			self
+				removeLink: (anEvent method valueWithReceiver: self class)
+				ifNotFound: [ ] ].
 	(anEvent method hasPragmaNamed: #DartRequirement) ifTrue: [
-		self removeRequirement:
-			(anEvent method valueWithReceiver: self class) ifNotFound: [  ] ].
+			self
+				removeRequirement: (anEvent method valueWithReceiver: self class)
+				ifNotFound: [ ] ].
 	(self linksForClass: anEvent method methodClass) do: [ :each |
 		each updateLink ]
 ]
