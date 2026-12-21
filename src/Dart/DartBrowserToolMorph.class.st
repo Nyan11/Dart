@@ -15,7 +15,7 @@ DartBrowserToolMorph class >> federationTabActivation [
 
 	<classAnnotation>
 	^ ClyTabActivationStrategyAnnotation for:
-		  ClyClass asCalypsoItemContext
+		  DartBrowserAnnotationContext new
 ]
 
 { #category : 'accessing' }

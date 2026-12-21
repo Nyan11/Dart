@@ -44,6 +44,12 @@ EN-06: Simple installation: load via a Metacello baseline/group.';
 		  yourself
 ]
 
+{ #category : 'testing' }
+DartFederationForTests class >> includesBaselines [
+
+	^ { BaselineOfDart }
+]
+
 { #category : 'generated-dartlink' }
 DartFederationForTests class >> link_req_dartSpecification_en01_dartlink_initialize [
 

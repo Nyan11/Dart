@@ -31,6 +31,20 @@ DartRepository class >> federation [
 		  requirements
 ]
 
+{ #category : 'testing' }
+DartRepository class >> includesBaselines [
+
+	^ { }
+]
+
+{ #category : 'testing' }
+DartRepository class >> includesPackages [
+
+	^ self includesBaselines flatCollect: [ :baseline |
+		  baseline new project version packages collect: [ :each |
+			  each name ] ]
+]
+
 { #category : 'as yet unclassified' }
 DartRepository class >> projectName [
 
