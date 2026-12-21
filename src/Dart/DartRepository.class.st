@@ -20,17 +20,6 @@ DartRepository class >> allRepositories [
 	^ self subclasses collect: [ :class | class repository ]
 ]
 
-{ #category : 'as yet unclassified' }
-DartRepository class >> federation [
-
-	<DartFederation>
-	| requirements |
-	requirements := (Pragma allNamed: #DartRequirement in: self)
-		                collect: [ :p | p method valueWithReceiver: self ].
-	^ self new addAllRequirementReferences:
-		  requirements
-]
-
 { #category : 'testing' }
 DartRepository class >> includesBaselines [
 
@@ -40,9 +29,9 @@ DartRepository class >> includesBaselines [
 { #category : 'testing' }
 DartRepository class >> includesPackages [
 
-	^ self includesBaselines flatCollect: [ :baseline |
+	^ { self } , (self includesBaselines flatCollect: [ :baseline |
 		  baseline new project version packages collect: [ :each |
-			  each name ] ]
+			  each name ] ])
 ]
 
 { #category : 'as yet unclassified' }
@@ -109,7 +98,15 @@ DartRepository >> addRequirements: aCollection [
 { #category : 'adding' }
 DartRepository >> addVerification: aVerification [
 
-	self verifications add: aVerification
+	Transcript crShow: 'adding: ' , aVerification asTrascriptString.
+	thisProcess runInMetaLevel: [ self verifications add: aVerification ]
+	
+]
+
+{ #category : 'adding' }
+DartRepository >> addVerifications: aCollection [
+
+	self verifications addAll: aCollection
 ]
 
 { #category : 'accessing' }
@@ -204,6 +201,12 @@ DartRepository >> isCodeInstrumented [
 ]
 
 { #category : 'testing' }
+DartRepository >> isLinkIsVerified: aLink [
+
+	^ (self verificationsForLink: aLink) isNotEmpty
+]
+
+{ #category : 'testing' }
 DartRepository >> isRequirementLinked: aDartRequirement [
 
 	^ self links anySatisfy: [ :link |
@@ -213,8 +216,9 @@ DartRepository >> isRequirementLinked: aDartRequirement [
 { #category : 'testing' }
 DartRepository >> isRequirementVerified: aRequirement [
 
-	^ self verifications anySatisfy: [ :result |
-		  result requirement isSimilarTo: aRequirement ]
+	(self linksForRequirement: aRequirement) ifNotEmpty: [ :col |
+		^ col allSatisfy: [ :link | self isLinkIsVerified: link ] ].
+	^ false
 ]
 
 { #category : 'accessing' }

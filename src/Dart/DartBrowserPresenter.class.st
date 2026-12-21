@@ -47,7 +47,8 @@ DartBrowserPresenter >> currentClass [
 { #category : 'accessing' }
 DartBrowserPresenter >> currentClass: anObject [
 
-	currentClass := anObject
+	currentClass := anObject.
+	self updatePresenter
 ]
 
 { #category : 'initialization' }
@@ -163,9 +164,7 @@ DartBrowserPresenter >> repository [
 DartBrowserPresenter >> repository: anObject [
 
 	repository := anObject.
-
-	self requirementsTable items: (repository requirements sorted: [ :a :b | a saveName < b saveName ]).
-	self requirementsTable selectFirst
+	self updatePresenter
 ]
 
 { #category : 'initialization' }
@@ -199,8 +198,7 @@ DartBrowserPresenter >> requirementColumns [
 									     ifFalse: [ self iconNamed: #thumbsDown ] ]) width: 30).
 					   (SpImageTableColumn new evaluated: [ :req |
 								    (self repository verificationsForRequirement: req)
-									    ifNotEmpty: [ :verif |
-										    verif last dateAndTime printString ]
+									    ifNotEmpty: [ :verif | (DateAndTime fromUnixTime: verif last timeAfterExecution) printString ]
 									    ifEmpty: [ '--' ] ]) }).
 		  (SpCompositeTableColumn new
 			   title: 'Validation';
@@ -263,13 +261,16 @@ DartBrowserPresenter >> requirementsTable [
 { #category : 'as yet unclassified' }
 DartBrowserPresenter >> resultColumns [
 
-	^ { ((SpStringTableColumn
-		    title: 'Behavior'
-		    evaluated: [ :result | result object printString ])
-		   displayColor: [ :result |
-				   result link linkedClass = self currentClass
-					   ifTrue: [ self theme textColor ]
-					   ifFalse: [ self theme lineNumberColor ] ]) }
+	^ { (SpStringTableColumn
+		    title: 'Receiver'
+		    evaluated: [ :result | result receiver printString ]).
+		(SpStringTableColumn
+		    title: 'Arguments'
+		    evaluated: [ :result | result arguments printString ]).
+		(SpStringTableColumn
+		    title: 'Return'
+		    evaluated: [ :result | result returnValue printString ])
+		    }
 ]
 
 { #category : 'as yet unclassified' }
@@ -319,4 +320,14 @@ DartBrowserPresenter >> sortRequirementA: reqA andRequirementB: reqB [
 		ifTrue: [
 				^ reqA saveMethod printString threeWayCompareTo:
 					  reqB saveMethod printString ]
+]
+
+{ #category : 'accessing' }
+DartBrowserPresenter >> updatePresenter [
+
+	self repository ifNil: [ ^ self ].
+	self requirementsTable items:
+		(self repository requirements sorted: [ :a :b | a saveName < b saveName ]).
+	self requirementsTable selectFirst.
+	
 ]

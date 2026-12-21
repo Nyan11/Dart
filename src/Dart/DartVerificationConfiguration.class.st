@@ -11,13 +11,11 @@ Class {
 { #category : 'accessing' }
 DartVerificationConfiguration >> afterCodeExecution: aDartVerification [
 
-	
 ]
 
 { #category : 'accessing' }
 DartVerificationConfiguration >> beforeCodeExecution: aDartVerification [
 
-	
 ]
 
 { #category : 'accessing' }
@@ -30,8 +28,7 @@ DartVerificationConfiguration >> initialize [
 { #category : 'accessing' }
 DartVerificationConfiguration >> isContextValid: aDartVerificaiton [
 
-	aDartVerificaiton receiver class = aDartVerificaiton link methodClass class
-		ifTrue: [ ^ true ].
+	aDartVerificaiton receiver class = aDartVerificaiton link methodClass ifTrue: [ ^ true ].
 	self shouldTraceSubclasses ifFalse: [ ^ false ].
 	^ aDartVerificaiton receiver class inheritsFrom:
 		  aDartVerificaiton link methodClass

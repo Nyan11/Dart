@@ -4,7 +4,8 @@ Class {
 	#instVars : [
 		'pendingVerifications',
 		'links',
-		'repository'
+		'repository',
+		'verifications'
 	],
 	#category : 'Dart',
 	#package : 'Dart'
@@ -26,12 +27,16 @@ DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args return
 DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args returnValue: value link: aLink [
 
 	| verification |
-	verification := self pendingVerifications at: aLink.
+	verification := self pendingVerifications
+		                at: aLink
+		                ifAbsent: [ ^ value ].
 	verification returnValue: value.
-	(aLink configuration isContextValid: verification) ifFalse: [ ^ self ].
-	aLink configuration afterCodeExecution: verification.
-	self repository addVerification: verification.
+	(aLink verificationConfiguration isContextValid: verification)
+		ifFalse: [ ^ self ].
+	aLink verificationConfiguration afterCodeExecution: verification.
+	self repository verifications add: verification.
 	self pendingVerifications removeKey: aLink.
+	verification timeAfterExecution: DateAndTime current asUnixTime.
 	^ value
 ]
 
@@ -49,19 +54,24 @@ DartMpLinkHandler >> beforeExecutionWithReceiver: receiver arguments: args [
 DartMpLinkHandler >> beforeExecutionWithReceiver: receiver arguments: args link: aLink [
 
 	| verification |
-	verification := DartVerification new receiver: receiver; arguments: args; yourself.
-	(aLink configuration isContextValid: verification)
+	verification := DartVerification new
+		                receiver: receiver;
+		                arguments: args;
+		                link: aLink;
+		                yourself.
+	(aLink verificationConfiguration isContextValid: verification)
 		ifFalse: [ ^ self ].
+	verification timeBeforeExecution: DateAndTime current asUnixTime.
 	self pendingVerifications at: aLink put: verification.
-	aLink configuration beforeCodeExecution: verification
-	
+	aLink verificationConfiguration beforeCodeExecution: verification
 ]
 
 { #category : 'initialization' }
 DartMpLinkHandler >> initialize [
 
 	super initialize.
-	pendingVerifications := IdentityDictionary new
+	pendingVerifications := IdentityDictionary new.
+	verifications := OrderedCollection new.
 ]
 
 { #category : 'accessing' }
@@ -92,4 +102,10 @@ DartMpLinkHandler >> repository [
 DartMpLinkHandler >> repository: anObject [
 
 	repository := anObject
+]
+
+{ #category : 'accessing' }
+DartMpLinkHandler >> verifications [
+
+	^ verifications
 ]

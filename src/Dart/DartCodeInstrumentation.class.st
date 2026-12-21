@@ -67,6 +67,7 @@ DartCodeInstrumentation >> openAlertDialog [
 DartCodeInstrumentation >> privateStart [
 
 	| dictionary |
+	self proxies removeAll.
 	dictionary := Dictionary new.
 	self repository links do: [ :link |
 			dictionary
@@ -86,6 +87,7 @@ DartCodeInstrumentation >> privateStop [
 
 	self proxies do: [ :each | each disableInstrumentation ].
 	self proxies do: [ :each | each uninstall ].
+	self proxies do: [ :each | self repository addVerifications: each handler verifications ].
 	Smalltalk garbageCollect
 ]
 

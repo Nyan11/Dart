@@ -5,7 +5,9 @@ Class {
 		'link',
 		'receiver',
 		'arguments',
-		'returnValue'
+		'returnValue',
+		'timeBeforeExecution',
+		'timeAfterExecution'
 	],
 	#category : 'Dart',
 	#package : 'Dart'
@@ -21,6 +23,12 @@ DartVerification >> arguments [
 DartVerification >> arguments: anObject [
 
 	arguments := anObject
+]
+
+{ #category : 'converting' }
+DartVerification >> asTrascriptString [
+
+	^ 'r: ', receiver printString, ' - a: ' , arguments printString , ' - rv: ' , returnValue printString
 ]
 
 { #category : 'accessing' }
@@ -48,6 +56,12 @@ DartVerification >> receiver: anObject [
 ]
 
 { #category : 'accessing' }
+DartVerification >> requirement [
+
+	^ self link requirement
+]
+
+{ #category : 'accessing' }
 DartVerification >> returnValue [
 
 	^ returnValue
@@ -57,4 +71,33 @@ DartVerification >> returnValue [
 DartVerification >> returnValue: anObject [
 
 	returnValue := anObject
+]
+
+{ #category : 'accessing' }
+DartVerification >> time [
+	^ 'toto'
+]
+
+{ #category : 'accessing' }
+DartVerification >> timeAfterExecution [
+
+	^ timeAfterExecution
+]
+
+{ #category : 'accessing' }
+DartVerification >> timeAfterExecution: anObject [
+
+	timeAfterExecution := anObject
+]
+
+{ #category : 'accessing' }
+DartVerification >> timeBeforeExecution [
+
+	^ timeBeforeExecution
+]
+
+{ #category : 'accessing' }
+DartVerification >> timeBeforeExecution: anObject [
+
+	timeBeforeExecution := anObject
 ]

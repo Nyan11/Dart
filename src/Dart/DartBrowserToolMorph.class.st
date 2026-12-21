@@ -3,8 +3,7 @@ Class {
 	#superclass : 'ClyBrowserToolMorph',
 	#instVars : [
 		'currentClass',
-		'repositories',
-		'browserPresenter'
+		'repositories'
 	],
 	#category : 'Dart',
 	#package : 'Dart'
@@ -41,7 +40,7 @@ DartBrowserToolMorph >> currentClass [
 { #category : 'initialization' }
 DartBrowserToolMorph >> defaultTitle [
 
-	^ 'DART neo'
+	^ 'DART'
 ]
 
 { #category : 'initialization' }
@@ -61,13 +60,11 @@ DartBrowserToolMorph >> isValidInContext: aClyFullBrowserContext [
 DartBrowserToolMorph >> makeRepositorySpecPresenter [
 
 	| notebook |
-	browserPresenter ifNil: [
-		browserPresenter := DartBrowserPresenter new ].
 	notebook := SpNotebookPresenter new.
 	self repositories do: [ :repository |
 			notebook addPage:
 				(SpNotebookPage title: repository class projectName provider: [
-						 browserPresenter
+						 DartBrowserPresenter new
 							 repository: repository;
 							 currentClass: self currentClass ]) ].
 	^ notebook
@@ -97,5 +94,7 @@ DartBrowserToolMorph >> setUpDefaultIcon [
 DartBrowserToolMorph >> setUpModelFromContext [
 
 	currentClass := self context lastSelectedClass.
-	repositories := DartRepository allRepositories
+	repositories := DartRepository allRepositories select: [ :repo |
+		                repo class includesPackages includes:
+			                currentClass package name ]
 ]
