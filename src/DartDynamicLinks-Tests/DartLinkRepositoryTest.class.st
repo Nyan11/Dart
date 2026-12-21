@@ -26,6 +26,7 @@ DartLinkRepositoryTest >> setUp [
 
 	super setUp.
 	repository := DartLinkRepository new.
+	repository setupForTesting.
 	requirement := 'This is a requirement.'
 ]
 
@@ -74,7 +75,7 @@ DartLinkRepositoryTest >> testAddLinkToRequirementAndMethod [
 		        andMethod: DartMockUpObject >> #testMethod.
 	self assert: link linkedRequirementReference equals: self requirement.
 	self
-		assert: link linkedBehavior
+		assert: link linkedMethod
 		equals: DartMockUpObject >> #testMethod.
 	self assert: link configuration beforeCodeExecution value equals: nil.
 	self assert: link configuration afterCodeExecution value equals: nil.

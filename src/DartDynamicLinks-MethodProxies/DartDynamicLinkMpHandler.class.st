@@ -26,7 +26,8 @@ DartDynamicLinkMpHandler >> afterExecutionWithReceiver: receiver arguments: args
 DartDynamicLinkMpHandler >> afterExecutionWithReceiver: receiver arguments: args returnValue: value link: aLink [
 
 	| result |
-	(aLink configuration traceCondition value: aLink value: receiver) ifFalse: [ ^ false ].
+	(aLink configuration traceCondition value: aLink value: receiver)
+		ifFalse: [ ^ value ].
 	result := self pendingResults at: aLink.
 	result metadata at: #afterExecutionTime put: DateAndTime now.
 	result metadata
@@ -45,6 +46,10 @@ DartDynamicLinkMpHandler >> afterExecutionWithReceiver: receiver arguments: args
 	aLink configuration isTracingReceiver
 		ifTrue: [ result object: receiver ]
 		ifFalse: [ result object: value ].
+	result
+		receiver: receiver;
+		arguments: args;
+		returnValue: value.
 	self linkRepository addResult: result.
 	self pendingResults removeKey: aLink.
 	^ value
@@ -65,7 +70,8 @@ DartDynamicLinkMpHandler >> beforeExecutionWithReceiver: receiver arguments: arg
 DartDynamicLinkMpHandler >> beforeExecutionWithReceiver: receiver arguments: args link: aLink [
 
 	| result |
-	(aLink configuration traceCondition value: aLink value: receiver) ifFalse: [ ^ false ].
+	(aLink configuration traceCondition value: aLink value: receiver)
+		ifFalse: [ ^ self ].
 	result := DartLinkResult new
 		          link: aLink;
 		          yourself.

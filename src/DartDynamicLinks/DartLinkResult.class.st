@@ -4,11 +4,32 @@ Class {
 	#instVars : [
 		'metadata',
 		'object',
-		'link'
+		'link',
+		'receiver',
+		'arguments',
+		'returnValue'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
 }
+
+{ #category : 'accessing' }
+DartLinkResult >> arguments [
+
+	^ arguments
+]
+
+{ #category : 'accessing' }
+DartLinkResult >> arguments: anObject [
+
+	arguments := anObject
+]
+
+{ #category : 'accessing' }
+DartLinkResult >> dateAndTime [
+
+	^ self metadata at: #afterExecutionTime.
+]
 
 { #category : 'initialization' }
 DartLinkResult >> initialize [
@@ -51,4 +72,28 @@ DartLinkResult >> object [
 DartLinkResult >> object: anObject [
 
 	object := anObject
+]
+
+{ #category : 'accessing' }
+DartLinkResult >> receiver [
+
+	^ receiver
+]
+
+{ #category : 'accessing' }
+DartLinkResult >> receiver: anObject [
+
+	receiver := anObject
+]
+
+{ #category : 'accessing' }
+DartLinkResult >> returnValue [
+
+	^ returnValue
+]
+
+{ #category : 'accessing' }
+DartLinkResult >> returnValue: anObject [
+
+	returnValue := anObject
 ]

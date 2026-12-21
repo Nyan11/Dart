@@ -7,7 +7,8 @@ Class {
 		'links',
 		'results',
 		'federation',
-		'storeMethod'
+		'storeMethod',
+		'setupForTesting'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
@@ -25,17 +26,11 @@ DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aCla
 { #category : 'actions' }
 DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aClass withConfiguration: aConfiguration [
 
-	| link method |
-	method := (aClass lookupSelector: #initialize) ifNil: [
-		          ^ Error new signal: 'No method found.' ].
-	link := DartLink new
-		        linkedRequirementReference: aRequirementReference;
-		        linkedBehavior: method;
-		        linkedClass: aClass;
-		        configuration: aConfiguration;
-		        yourself.
-	self links add: link.
-	^ link
+	^ self
+		  addLinkToRequirement: aRequirementReference
+		  andClass: aClass
+		  withSelector: #initialize
+		  withConfiguration: aConfiguration
 ]
 
 { #category : 'actions' }
@@ -51,15 +46,12 @@ DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aCla
 { #category : 'actions' }
 DartLinkRepository >> addLinkToRequirement: aRequirementReference andClass: aClass withSelector: aSelector withConfiguration: aConfiguration [
 
-	| link method |
-	method := (aClass lookupSelector: aSelector) ifNil: [
-		          ^ Error new signal: 'No method found.' ].
-	link := DartLink new
-		        linkedRequirementReference: aRequirementReference;
-		        linkedBehavior: method;
-		        linkedClass: aClass;
-		        configuration: aConfiguration;
-		        yourself.
+	| link |
+	link := DartLink
+		        toRequirement: aRequirementReference
+		        andClass: aClass
+		        withSelector: aSelector
+		        withConfiguration: aConfiguration.
 	self links add: link.
 	^ link
 ]
@@ -81,6 +73,12 @@ DartLinkRepository >> addLinkToRequirement: aRequirementReference andMethod: aMe
 		  andClass: aMethod methodClass
 		  withSelector: aMethod selector
 		  withConfiguration: aConfiguration
+]
+
+{ #category : 'adding' }
+DartLinkRepository >> addLinks: aCollection [
+
+	self links addAll: aCollection
 ]
 
 { #category : 'adding' }
@@ -108,8 +106,10 @@ DartLinkRepository >> behaviorDictionary [
 	| dictionary |
 	dictionary := Dictionary new.
 	self links do: [ :link |
-		dictionary at: link linkedBehavior ifPresent: [ :col | col add: link ] ifAbsentPut: [ OrderedCollection with: link ].
-	].
+			dictionary
+				at: link linkedMethod
+				ifPresent: [ :col | col add: link ]
+				ifAbsentPut: [ OrderedCollection with: link ] ].
 	^ dictionary
 ]
 
@@ -150,20 +150,26 @@ DartLinkRepository >> federation: anObject [
 	federation := anObject
 ]
 
+{ #category : 'testing' }
+DartLinkRepository >> includesClass: aClass [
+
+	^ self links anySatisfy: [ :link | link linkedClass = aClass ]
+]
+
 { #category : 'initialization' }
 DartLinkRepository >> initialize [
-
 
 	| possibleStoreMethod |
 	super initialize.
 	instrumentationIsStarted := false.
+	setupForTesting := false.
 	links := OrderedCollection new.
 	results := OrderedCollection new.
 
 	self backend: self defaultBackendClass new.
-	
+
 	possibleStoreMethod := thisContext sender sender method.
-	(possibleStoreMethod hasPragmaNamed: #DartRequirement) ifTrue: [
+	(possibleStoreMethod hasPragmaNamed: #DartLinkRepository) ifTrue: [
 		self storeMethod: possibleStoreMethod ]
 ]
 
@@ -171,6 +177,32 @@ DartLinkRepository >> initialize [
 DartLinkRepository >> instrumentationIsStarted [
 
 	^ self backend instrumentationIsStarted
+]
+
+{ #category : 'testing' }
+DartLinkRepository >> isClassValidated: aClass [
+
+	^ self links anySatisfy: [ :link | link linkedClass = aClass and: [ link isValidated ] ]
+]
+
+{ #category : 'testing' }
+DartLinkRepository >> isRequirementLinked: aRequirement [
+
+	^ self links anySatisfy: [ :link |
+		  link linkedRequirementReference = aRequirement ]
+]
+
+{ #category : 'testing' }
+DartLinkRepository >> isRequirementVerified: aRequirement [
+
+	^ self results anySatisfy: [ :result |
+		  result linkedRequirementReference = aRequirement ]
+]
+
+{ #category : 'actions' }
+DartLinkRepository >> isSetupForTesting [
+
+	^ setupForTesting
 ]
 
 { #category : 'as yet unclassified' }
@@ -192,15 +224,34 @@ DartLinkRepository >> objectDictionary [
 	^ dictionary
 ]
 
+{ #category : 'as yet unclassified' }
+DartLinkRepository >> requirementVerification: aDartRequirementReference [ 
+	^ self results select: [ :result | result linkedRequirementReference = aDartRequirementReference ].
+]
+
 { #category : 'initialization' }
 DartLinkRepository >> results [
 
 	^ results
 ]
 
+{ #category : 'initialization' }
+DartLinkRepository >> setupForTesting [
+
+	setupForTesting := true
+]
+
 { #category : 'actions' }
 DartLinkRepository >> startTracing [
 
+	self isSetupForTesting ifFalse: [
+			SpAlertDialog new
+				title: 'Stop tracing';
+				label:
+					'You are not allowed to modify the Pharo environment while the code is instrumented. Disable the tracing first.';
+				acceptLabel: 'Disable the tracing';
+				onAccept: [ self stopTracing ];
+				openModal ].
 	self backend startTracing
 ]
 

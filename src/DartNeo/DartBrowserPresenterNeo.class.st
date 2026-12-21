@@ -183,8 +183,8 @@ DartBrowserPresenterNeo >> requirementColumns [
 			    evaluated: [ :req | req saveMethod printString ])
 			   displayColor: [ :req |
 					   (self repository links anySatisfy: [ :link |
-							    link requirement = req and: [
-									    link linkedClass = self currentClass ] ])
+							    (link requirement isSimilarTo: req) and: [
+									    link methodClass = self currentClass ] ])
 						   ifTrue: [ self theme textColor ]
 						   ifFalse: [ self theme lineNumberColor ] ];
 			   sortFunction:

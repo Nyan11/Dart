@@ -3,13 +3,46 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'linkedRequirementReference',
-		'linkedBehavior',
+		'linkedSelector',
+		'linkedMethod',
 		'configuration',
-		'linkedClass'
+		'linkedClass',
+		'storeMethod'
 	],
 	#category : 'DartDynamicLinks',
 	#package : 'DartDynamicLinks'
 }
+
+{ #category : 'as yet unclassified' }
+DartLink class >> defaultConfiguration [
+
+	^ DartLinkConfiguration new
+]
+
+{ #category : 'as yet unclassified' }
+DartLink class >> toRequirement: aRequirementReference andClass: aClass withSelector: aSelector [
+
+	^ self
+		toRequirement: aRequirementReference
+		andClass: aClass
+		withSelector: aSelector
+		withConfiguration: self defaultConfiguration
+]
+
+{ #category : 'as yet unclassified' }
+DartLink class >> toRequirement: aRequirementReference andClass: aClass withSelector: aSelector withConfiguration: aConfiguration [
+
+	| method |
+	method := (aClass lookupSelector: aSelector) ifNil: [
+		          ^ Error new signal: 'No method found.' ].
+	^ self new
+		  linkedRequirementReference: aRequirementReference;
+		  linkedMethod: method;
+		  linkedClass: aClass;
+		  linkedSelector: aSelector;
+		  configuration: aConfiguration;
+		  yourself
+]
 
 { #category : 'accessing' }
 DartLink >> configuration [
@@ -23,16 +56,14 @@ DartLink >> configuration: anObject [
 	configuration := anObject
 ]
 
-{ #category : 'accessing' }
-DartLink >> linkedBehavior [
+{ #category : 'initialization' }
+DartLink >> initialize [
 
-	^ linkedBehavior
-]
-
-{ #category : 'accessing' }
-DartLink >> linkedBehavior: anObject [
-
-	linkedBehavior := anObject
+	| possibleStoreMethod |
+	super initialize.
+	possibleStoreMethod := thisContext sender sender method.
+	(possibleStoreMethod hasPragmaNamed: #DartLink) ifTrue: [
+		self storeMethod: possibleStoreMethod ]
 ]
 
 { #category : 'accessing' }
@@ -48,6 +79,18 @@ DartLink >> linkedClass: anObject [
 ]
 
 { #category : 'accessing' }
+DartLink >> linkedMethod [
+
+	^ linkedMethod
+]
+
+{ #category : 'accessing' }
+DartLink >> linkedMethod: anObject [
+
+	linkedMethod := anObject
+]
+
+{ #category : 'accessing' }
 DartLink >> linkedRequirementReference [
 
 	^ linkedRequirementReference
@@ -57,4 +100,28 @@ DartLink >> linkedRequirementReference [
 DartLink >> linkedRequirementReference: anObject [
 
 	linkedRequirementReference := anObject
+]
+
+{ #category : 'accessing' }
+DartLink >> linkedSelector [
+
+	^ linkedSelector
+]
+
+{ #category : 'accessing' }
+DartLink >> linkedSelector: anObject [
+
+	linkedSelector := anObject
+]
+
+{ #category : 'accessing' }
+DartLink >> storeMethod [
+
+	^ storeMethod
+]
+
+{ #category : 'accessing' }
+DartLink >> storeMethod: anObject [
+
+	storeMethod := anObject
 ]
