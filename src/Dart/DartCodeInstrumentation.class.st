@@ -76,14 +76,15 @@ DartCodeInstrumentation >> repository: anObject [
 { #category : 'as yet unclassified' }
 DartCodeInstrumentation >> startCodeInstrumentation [
 
-	self isTesting ifFalse: [ self openAlertDialog ].
+	self isTesting ifTrue: [ ^ self ].
 	isStarted := true.
-	self privateStart
+	self privateStart.
+	self openAlertDialog
 ]
 
 { #category : 'as yet unclassified' }
 DartCodeInstrumentation >> stopCodeInstrumentation [
 
 	self privateStop.
-	isStarted := false.
+	isStarted := false
 ]
