@@ -1,8 +1,9 @@
 Class {
 	#name : 'DartSourceAbstract',
 	#superclass : 'DartSaveableObject',
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
 { #category : 'accessing' }

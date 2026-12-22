@@ -4,11 +4,11 @@ Class {
 	#instVars : [
 		'pendingVerifications',
 		'links',
-		'repository',
-		'verifications'
+		'repository'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Instrumentation - MethodProxy',
+	#package : 'Dart',
+	#tag : 'Instrumentation - MethodProxy'
 }
 
 { #category : 'initialization' }
@@ -33,11 +33,11 @@ DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args return
 	verification returnValue: value.
 	(aLink verificationConfiguration isContextValid: verification)
 		ifFalse: [ ^ self ].
-	aLink verificationConfiguration afterCodeExecution: verification.
-	self repository verifications add: verification.
-	self pendingVerifications removeKey: aLink.
 	verification timeAfterExecution: DateAndTime current asUnixTime.
-	^ value
+	aLink verificationConfiguration afterCodeExecution: verification.
+	self repository addVerification: verification.
+	self pendingVerifications removeKey: aLink.
+	
 ]
 
 { #category : 'initialization' }
@@ -71,7 +71,6 @@ DartMpLinkHandler >> initialize [
 
 	super initialize.
 	pendingVerifications := IdentityDictionary new.
-	verifications := OrderedCollection new.
 ]
 
 { #category : 'accessing' }
@@ -102,10 +101,4 @@ DartMpLinkHandler >> repository [
 DartMpLinkHandler >> repository: anObject [
 
 	repository := anObject
-]
-
-{ #category : 'accessing' }
-DartMpLinkHandler >> verifications [
-
-	^ verifications
 ]

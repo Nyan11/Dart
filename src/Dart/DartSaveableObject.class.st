@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'saveMethod'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
 { #category : 'initialization' }

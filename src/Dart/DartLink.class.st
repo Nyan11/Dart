@@ -3,16 +3,16 @@ Class {
 	#superclass : 'DartSaveableObject',
 	#instVars : [
 		'requirement',
-		'method',
 		'methodSelector',
 		'methodClass',
 		'verificationConfiguration'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
-{ #category : 'accessing' }
+{ #category : 'initialization' }
 DartLink >> initialize [
 
 	super initialize.
@@ -30,13 +30,8 @@ DartLink >> isSimilarTo: aDartLinkNeo [
 { #category : 'accessing' }
 DartLink >> method [
 
-	^ method
-]
-
-{ #category : 'accessing' }
-DartLink >> method: anObject [
-
-	method := anObject
+	^ (self methodClass lookupSelector: self methodSelector asSymbol)
+		  ifNil: [ Error new signal: 'No method found.' ]
 ]
 
 { #category : 'accessing' }
@@ -48,8 +43,7 @@ DartLink >> methodClass [
 { #category : 'accessing' }
 DartLink >> methodClass: anObject [
 
-	methodClass := anObject.
-	self updateLink
+	methodClass := anObject
 ]
 
 { #category : 'accessing' }
@@ -61,8 +55,7 @@ DartLink >> methodSelector [
 { #category : 'accessing' }
 DartLink >> methodSelector: anObject [
 
-	methodSelector := anObject.
-	self updateLink
+	methodSelector := anObject
 ]
 
 { #category : 'accessing' }
@@ -107,21 +100,10 @@ DartLink >> stashAccessors [
 ]
 
 { #category : 'as yet unclassified' }
-DartLink >> updateLink [
-
-	| findMethod |
-	self methodClass ifNil: [ ^ self ].
-	self methodSelector ifNil: [ ^ self ].
-	findMethod := (self methodClass lookupSelector:
-		               self methodSelector asSymbol) ifNil: [
-		              ^ Error new signal: 'No method found.' ].
-	self method: findMethod
-]
-
-{ #category : 'as yet unclassified' }
 DartLink >> updateLinkWith: aLink [
 
-	self updateLink.
+	self methodSelector: aLink methodSelector.
+	self methodClass: aLink methodClass.
 	self verificationConfiguration: aLink verificationConfiguration
 ]
 

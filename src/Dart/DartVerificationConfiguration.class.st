@@ -4,18 +4,21 @@ Class {
 	#instVars : [
 		'shouldTraceSubclasses'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
 { #category : 'accessing' }
 DartVerificationConfiguration >> afterCodeExecution: aDartVerification [
 
+	Transcript crShow: 'after: ' , aDartVerification asTrascriptString
 ]
 
 { #category : 'accessing' }
 DartVerificationConfiguration >> beforeCodeExecution: aDartVerification [
 
+	Transcript crShow: 'before: ' , aDartVerification asTrascriptString
 ]
 
 { #category : 'accessing' }

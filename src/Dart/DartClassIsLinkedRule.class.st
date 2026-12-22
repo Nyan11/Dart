@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'links'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-IDE',
+	#package : 'Dart',
+	#tag : 'IDE'
 }
 
 { #category : 'accessing' }

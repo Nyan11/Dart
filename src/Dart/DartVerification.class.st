@@ -9,8 +9,9 @@ Class {
 		'timeBeforeExecution',
 		'timeAfterExecution'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
 { #category : 'accessing' }

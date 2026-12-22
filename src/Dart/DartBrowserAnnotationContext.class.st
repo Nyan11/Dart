@@ -1,8 +1,9 @@
 Class {
 	#name : 'DartBrowserAnnotationContext',
 	#superclass : 'AnnotationContext',
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-IDE',
+	#package : 'Dart',
+	#tag : 'IDE'
 }
 
 { #category : 'testing' }

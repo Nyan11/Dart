@@ -7,8 +7,9 @@ Class {
 		'validation',
 		'uuid'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
 { #category : 'accessing' }
@@ -35,6 +36,8 @@ DartRequirement >> isSimilarTo: aRequirement [
 	aRequirement ifNil: [ ^ false ].
 	aRequirement uuid = self uuid ifFalse: [
 		^ false ].
+	aRequirement source ifNil: [ ^ self source isNil ].
+	self source ifNil: [ ^ false ].
 	^ aRequirement source isSimilarTo: self source
 ]
 

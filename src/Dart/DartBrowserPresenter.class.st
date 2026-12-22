@@ -10,8 +10,9 @@ Class {
 		'requirementCode',
 		'resultsTable'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-IDE',
+	#package : 'Dart',
+	#tag : 'IDE'
 }
 
 { #category : 'as yet unclassified' }

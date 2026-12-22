@@ -3,7 +3,7 @@ Extension { #name : 'Object' }
 { #category : '*Dart' }
 Object >> inspectionDartRequirements: aBuilder [
 
-	<inspectorPresentationOrder: 10 title: 'DART'>
+	<inspectorPresentationOrder: 9999 title: 'DART'>
 	| repositories notebook |
 	repositories := DartRepository allRepositories.
 	notebook := SpNotebookPresenter new.

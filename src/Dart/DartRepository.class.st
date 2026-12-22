@@ -10,8 +10,9 @@ Class {
 	#classInstVars : [
 		'repository'
 	],
-	#category : 'Dart',
-	#package : 'Dart'
+	#category : 'Dart-Core',
+	#package : 'Dart',
+	#tag : 'Core'
 }
 
 { #category : 'as yet unclassified' }
@@ -52,8 +53,9 @@ DartRepository class >> repository [
 DartRepository class >> reset [
 
 	<script: 'self reset'>
+	repository ifNotNil: [ repository stopCodeInstrumentation ].
 	repository := nil.
-	self allSubclassesDo: [ :each | each reset ].
+	self allSubclassesDo: [ :each | each reset ]
 ]
 
 { #category : 'as yet unclassified' }
@@ -98,9 +100,7 @@ DartRepository >> addRequirements: aCollection [
 { #category : 'adding' }
 DartRepository >> addVerification: aVerification [
 
-	Transcript crShow: 'adding: ' , aVerification asTrascriptString.
-	thisProcess runInMetaLevel: [ self verifications add: aVerification ]
-	
+	self verifications add: aVerification
 ]
 
 { #category : 'adding' }
@@ -173,7 +173,9 @@ DartRepository >> initialize [
 
 	super initialize.
 
-	codeInstrumentation := DartCodeInstrumentation new repository: self; yourself.
+	codeInstrumentation := DartDpCodeInstrumentation new
+		                       repository: self;
+		                       yourself.
 
 	requirements := OrderedCollection new.
 	links := OrderedCollection new.
@@ -343,13 +345,27 @@ DartRepository >> requirements [
 { #category : 'instrumentation' }
 DartRepository >> startCodeInstrumentation [
 
+	SystemAnnouncer uniqueInstance unsubscribe: self.
 	self codeInstrumentation startCodeInstrumentation
 ]
 
 { #category : 'instrumentation' }
 DartRepository >> stopCodeInstrumentation [
 
-	self codeInstrumentation stopCodeInstrumentation
+	self codeInstrumentation stopCodeInstrumentation.
+	SystemAnnouncer uniqueInstance unsubscribe: self.
+	SystemAnnouncer uniqueInstance weak
+		when: MethodAdded
+		send: #methodAdded:
+		to: self.
+	SystemAnnouncer uniqueInstance weak
+		when: MethodModified
+		send: #methodModified:
+		to: self.
+	SystemAnnouncer uniqueInstance weak
+		when: MethodRemoved
+		send: #methodRemoved:
+		to: self
 ]
 
 { #category : 'accessing' }

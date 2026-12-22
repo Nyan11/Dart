@@ -1,12 +1,13 @@
 Class {
-	#name : 'DartFederationForTests',
+	#name : 'DartRequirements',
 	#superclass : 'DartRepository',
-	#category : 'Dart-Tests',
-	#package : 'Dart-Tests'
+	#category : 'Dart-Example',
+	#package : 'Dart',
+	#tag : 'Example'
 }
 
 { #category : 'accessing' }
-DartFederationForTests class >> dartSpecification [
+DartRequirements class >> dartSpecification [
 
 	<DartSource>
 	^ DartSourceContents new
@@ -45,13 +46,13 @@ EN-06: Simple installation: load via a Metacello baseline/group.';
 ]
 
 { #category : 'testing' }
-DartFederationForTests class >> includesBaselines [
+DartRequirements class >> includesBaselines [
 
 	^ { BaselineOfDart }
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_en01_dartlink_initialize [
+DartRequirements class >> link_req_dartSpecification_en01_dartlink_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -62,7 +63,7 @@ DartFederationForTests class >> link_req_dartSpecification_en01_dartlink_initial
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_en06_baselineofdart_baseline [
+DartRequirements class >> link_req_dartSpecification_en06_baselineofdart_baseline [
 
 	<DartLink>
 	^ DartLink new
@@ -73,7 +74,7 @@ DartFederationForTests class >> link_req_dartSpecification_en06_baselineofdart_b
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex01_dartrequirement_saveOn [
+DartRequirements class >> link_req_dartSpecification_ex01_dartrequirement_saveOn [
 
 	<DartLink>
 	^ DartLink new
@@ -84,7 +85,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex01_dartrequirement_
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex02_dartrequirement_uuid [
+DartRequirements class >> link_req_dartSpecification_ex02_dartrequirement_uuid [
 
 	<DartLink>
 	^ DartLink new
@@ -95,7 +96,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex02_dartrequirement_
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex06_dartlink_methodClass [
+DartRequirements class >> link_req_dartSpecification_ex06_dartlink_methodClass [
 
 	<DartLink>
 	^ DartLink new
@@ -106,7 +107,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex06_dartlink_methodC
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex06_dartlink_methodSelector [
+DartRequirements class >> link_req_dartSpecification_ex06_dartlink_methodSelector [
 
 	<DartLink>
 	^ DartLink new
@@ -117,7 +118,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex06_dartlink_methodS
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex06_dartverification_arguments [
+DartRequirements class >> link_req_dartSpecification_ex06_dartverification_arguments [
 
 	<DartLink>
 	^ DartLink new
@@ -128,7 +129,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex06_dartverification
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex06_dartverification_receiver [
+DartRequirements class >> link_req_dartSpecification_ex06_dartverification_receiver [
 
 	<DartLink>
 	^ DartLink new
@@ -139,7 +140,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex06_dartverification
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex06_dartverification_returnValue [
+DartRequirements class >> link_req_dartSpecification_ex06_dartverification_returnValue [
 
 	<DartLink>
 	^ DartLink new
@@ -150,7 +151,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex06_dartverification
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex07_dartlink_saveOn [
+DartRequirements class >> link_req_dartSpecification_ex07_dartlink_saveOn [
 
 	<DartLink>
 	^ DartLink new
@@ -161,7 +162,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex07_dartlink_saveOn 
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex10_dartrepository_isRequirementLinked [
+DartRequirements class >> link_req_dartSpecification_ex10_dartrepository_isRequirementLinked [
 
 	<DartLink>
 	^ DartLink new
@@ -172,7 +173,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex10_dartrepository_i
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_createLinkWithRequirementwithClasswithSelector [
+DartRequirements class >> link_req_dartSpecification_ex11_dartrepository_createLinkWithRequirementwithClasswithSelector [
 
 	<DartLink>
 	^ DartLink new
@@ -183,7 +184,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_c
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_deleteLink [
+DartRequirements class >> link_req_dartSpecification_ex11_dartrepository_deleteLink [
 
 	<DartLink>
 	^ DartLink new
@@ -194,7 +195,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_d
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_links [
+DartRequirements class >> link_req_dartSpecification_ex11_dartrepository_links [
 
 	<DartLink>
 	^ DartLink new
@@ -205,7 +206,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_l
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_linksForClass [
+DartRequirements class >> link_req_dartSpecification_ex11_dartrepository_linksForClass [
 
 	<DartLink>
 	^ DartLink new
@@ -216,7 +217,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_l
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_linksForRequirement [
+DartRequirements class >> link_req_dartSpecification_ex11_dartrepository_linksForRequirement [
 
 	<DartLink>
 	^ DartLink new
@@ -227,7 +228,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex11_dartrepository_l
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex12_dartlink_verificationConfiguration [
+DartRequirements class >> link_req_dartSpecification_ex12_dartlink_verificationConfiguration [
 
 	<DartLink>
 	^ DartLink new
@@ -238,7 +239,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex12_dartlink_verific
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex12_dartverificationconfiguration_initialize [
+DartRequirements class >> link_req_dartSpecification_ex12_dartverificationconfiguration_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -249,7 +250,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex12_dartverification
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex13_dartbrowserpresenterneo_initialize [
+DartRequirements class >> link_req_dartSpecification_ex13_dartbrowserpresenterneo_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -260,7 +261,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex13_dartbrowserprese
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex13_dartbrowsertoolmorphneo_initialize [
+DartRequirements class >> link_req_dartSpecification_ex13_dartbrowsertoolmorphneo_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -271,7 +272,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex13_dartbrowsertoolm
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex14_dartrepository_addVerification [
+DartRequirements class >> link_req_dartSpecification_ex14_dartrepository_addVerification [
 
 	<DartLink>
 	^ DartLink new
@@ -282,7 +283,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex14_dartrepository_a
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex15_dartrepository_startCodeInstrumentation [
+DartRequirements class >> link_req_dartSpecification_ex15_dartrepository_startCodeInstrumentation [
 
 	<DartLink>
 	^ DartLink new
@@ -293,7 +294,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex15_dartrepository_s
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex15_dartrepository_stopCodeInstrumentation [
+DartRequirements class >> link_req_dartSpecification_ex15_dartrepository_stopCodeInstrumentation [
 
 	<DartLink>
 	^ DartLink new
@@ -304,7 +305,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex15_dartrepository_s
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex17_dartrepository_verificationsForRequirement [
+DartRequirements class >> link_req_dartSpecification_ex17_dartrepository_verificationsForRequirement [
 
 	<DartLink>
 	^ DartLink new
@@ -315,7 +316,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex17_dartrepository_v
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex20_dartbrowserpresenterneo_initialize [
+DartRequirements class >> link_req_dartSpecification_ex20_dartbrowserpresenterneo_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -326,7 +327,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex20_dartbrowserprese
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex21_dartbrowserpresenterneo_initialize [
+DartRequirements class >> link_req_dartSpecification_ex21_dartbrowserpresenterneo_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -337,7 +338,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex21_dartbrowserprese
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex22_dartbrowserpresenterneo_initialize [
+DartRequirements class >> link_req_dartSpecification_ex22_dartbrowserpresenterneo_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -348,7 +349,7 @@ DartFederationForTests class >> link_req_dartSpecification_ex22_dartbrowserprese
 ]
 
 { #category : 'generated-dartlink' }
-DartFederationForTests class >> link_req_dartSpecification_ex22_dartbrowsertoolmorphneo_initialize [
+DartRequirements class >> link_req_dartSpecification_ex22_dartbrowsertoolmorphneo_initialize [
 
 	<DartLink>
 	^ DartLink new
@@ -359,13 +360,13 @@ DartFederationForTests class >> link_req_dartSpecification_ex22_dartbrowsertoolm
 ]
 
 { #category : 'as yet unclassified' }
-DartFederationForTests class >> projectName [
+DartRequirements class >> projectName [
 
 	^ 'Dart Requirements'
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_en01 [
+DartRequirements class >> req_dartSpecification_en01 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -376,7 +377,7 @@ DartFederationForTests class >> req_dartSpecification_en01 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_en02 [
+DartRequirements class >> req_dartSpecification_en02 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -387,7 +388,7 @@ DartFederationForTests class >> req_dartSpecification_en02 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_en03 [
+DartRequirements class >> req_dartSpecification_en03 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -398,7 +399,7 @@ DartFederationForTests class >> req_dartSpecification_en03 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_en04 [
+DartRequirements class >> req_dartSpecification_en04 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -409,7 +410,7 @@ DartFederationForTests class >> req_dartSpecification_en04 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_en05 [
+DartRequirements class >> req_dartSpecification_en05 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -420,7 +421,7 @@ DartFederationForTests class >> req_dartSpecification_en05 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_en06 [
+DartRequirements class >> req_dartSpecification_en06 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -431,7 +432,7 @@ DartFederationForTests class >> req_dartSpecification_en06 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex01 [
+DartRequirements class >> req_dartSpecification_ex01 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -442,7 +443,7 @@ DartFederationForTests class >> req_dartSpecification_ex01 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex02 [
+DartRequirements class >> req_dartSpecification_ex02 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -453,7 +454,7 @@ DartFederationForTests class >> req_dartSpecification_ex02 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex03 [
+DartRequirements class >> req_dartSpecification_ex03 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -464,7 +465,7 @@ DartFederationForTests class >> req_dartSpecification_ex03 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex04 [
+DartRequirements class >> req_dartSpecification_ex04 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -475,7 +476,7 @@ DartFederationForTests class >> req_dartSpecification_ex04 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex05 [
+DartRequirements class >> req_dartSpecification_ex05 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -486,7 +487,7 @@ DartFederationForTests class >> req_dartSpecification_ex05 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex06 [
+DartRequirements class >> req_dartSpecification_ex06 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -497,7 +498,7 @@ DartFederationForTests class >> req_dartSpecification_ex06 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex07 [
+DartRequirements class >> req_dartSpecification_ex07 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -508,7 +509,7 @@ DartFederationForTests class >> req_dartSpecification_ex07 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex08 [
+DartRequirements class >> req_dartSpecification_ex08 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -519,7 +520,7 @@ DartFederationForTests class >> req_dartSpecification_ex08 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex09 [
+DartRequirements class >> req_dartSpecification_ex09 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -530,7 +531,7 @@ DartFederationForTests class >> req_dartSpecification_ex09 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex10 [
+DartRequirements class >> req_dartSpecification_ex10 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -541,7 +542,7 @@ DartFederationForTests class >> req_dartSpecification_ex10 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex11 [
+DartRequirements class >> req_dartSpecification_ex11 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -552,7 +553,7 @@ DartFederationForTests class >> req_dartSpecification_ex11 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex12 [
+DartRequirements class >> req_dartSpecification_ex12 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -563,7 +564,7 @@ DartFederationForTests class >> req_dartSpecification_ex12 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex13 [
+DartRequirements class >> req_dartSpecification_ex13 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -574,7 +575,7 @@ DartFederationForTests class >> req_dartSpecification_ex13 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex14 [
+DartRequirements class >> req_dartSpecification_ex14 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -585,7 +586,7 @@ DartFederationForTests class >> req_dartSpecification_ex14 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex15 [
+DartRequirements class >> req_dartSpecification_ex15 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -596,7 +597,7 @@ DartFederationForTests class >> req_dartSpecification_ex15 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex16 [
+DartRequirements class >> req_dartSpecification_ex16 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -607,7 +608,7 @@ DartFederationForTests class >> req_dartSpecification_ex16 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex17 [
+DartRequirements class >> req_dartSpecification_ex17 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -618,7 +619,7 @@ DartFederationForTests class >> req_dartSpecification_ex17 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex18 [
+DartRequirements class >> req_dartSpecification_ex18 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -629,7 +630,7 @@ DartFederationForTests class >> req_dartSpecification_ex18 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex19 [
+DartRequirements class >> req_dartSpecification_ex19 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -640,7 +641,7 @@ DartFederationForTests class >> req_dartSpecification_ex19 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex20 [
+DartRequirements class >> req_dartSpecification_ex20 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -651,7 +652,7 @@ DartFederationForTests class >> req_dartSpecification_ex20 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex21 [
+DartRequirements class >> req_dartSpecification_ex21 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -662,7 +663,7 @@ DartFederationForTests class >> req_dartSpecification_ex21 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex22 [
+DartRequirements class >> req_dartSpecification_ex22 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -673,7 +674,7 @@ DartFederationForTests class >> req_dartSpecification_ex22 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex23 [
+DartRequirements class >> req_dartSpecification_ex23 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -684,7 +685,7 @@ DartFederationForTests class >> req_dartSpecification_ex23 [
 ]
 
 { #category : 'generated-dartrequirement' }
-DartFederationForTests class >> req_dartSpecification_ex24 [
+DartRequirements class >> req_dartSpecification_ex24 [
 
 	<DartRequirement>
 	^ DartRequirement new
@@ -695,7 +696,7 @@ DartFederationForTests class >> req_dartSpecification_ex24 [
 ]
 
 { #category : 'accessing' }
-DartFederationForTests class >> scriptImportRequirements [
+DartRequirements class >> scriptImportRequirements [
 
 	<script: 'self scriptImportRequirements'>
 	self dartSpecification contents lines do: [ :each |
@@ -707,5 +708,5 @@ DartFederationForTests class >> scriptImportRequirements [
 ]
 
 { #category : 'see class side' }
-DartFederationForTests >> seeClassSide [
+DartRequirements >> seeClassSide [
 ]
