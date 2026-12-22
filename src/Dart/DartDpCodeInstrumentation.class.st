@@ -23,49 +23,67 @@ DartDpCodeInstrumentation >> initialize [
 ]
 
 { #category : 'as yet unclassified' }
-DartDpCodeInstrumentation >> makeNewDebugPointsOnBehavior: aMethod forLinks: aLink [
+DartDpCodeInstrumentation >> makeNewDebugPointsOnBehavior: aMethod forLinks: aCollectionOfLinks [
 
-	| methodNode allReturnNodes dp dpReturns |
+	| methodNode allReturnNodes dp dpReturns pendingVerificationsDictionary |
 	methodNode := aMethod ast.
 	allReturnNodes := methodNode allChildren select: #isReturn.
 	allReturnNodes ifEmpty: [
 		allReturnNodes := { methodNode allChildren last } ].
-	dp := DartDebugPoint new
-		      node: methodNode;
-		      addBehavior: ScriptBehavior new;
-		      script: 'Break signal';
-		      yourself.
+	dp := DebugPointManager
+		      installNew: DebugPoint
+		      on: methodNode
+		      withBehaviors: { DartDebugPointBehavior }.
 	dpReturns := allReturnNodes collect: [ :node |
-			             DartDebugPoint new
-				             node: node;
-				             addBehavior: ScriptBehavior new;
-				             script: 'Break signal';
-				             yourself ].
+			             DebugPointManager
+				             installNew: DebugPoint
+				             on: node
+				             withBehaviors: { DartDebugPointBehavior } ].
+	pendingVerificationsDictionary :=	IdentityDictionary new.
+	{ dp } , dpReturns do: [ :each |
+			each
+				links: aCollectionOfLinks;
+				pendingVerifications: pendingVerificationsDictionary;
+				repository: self repository ].
+	dp isBeforeExecution: true.
 	self debugPoints
 		add: dp;
-		addAll: dpReturns
+		addAll: { dp } , dpReturns
+]
+
+{ #category : 'as yet unclassified' }
+DartDpCodeInstrumentation >> makeNewMethodFor: aLink [
+
+	aLink methodClass compile:
+		('<1s><r><t>%<DartInstrumentation><r><r><t>"To remove. I was created by DartDpCodeInstrumentation >> #makeNewMethodFor:"<r><r><t>^ super <1s><r>'
+			 expandMacrosWith: aLink methodSelector)
 ]
 
 { #category : 'as yet unclassified' }
 DartDpCodeInstrumentation >> privateStart [
 
 	| dictionary |
-	DartDebugPoint removeAll.
 	dictionary := Dictionary new.
+	self repository links do: [ :link |
+			(link methodClass includesSelector: link methodSelector) ifFalse: [
+				self makeNewMethodFor: link ] ].
 	self repository links do: [ :link |
 			dictionary
 				at: link method
 				ifPresent: [ :col | col add: link ]
 				ifAbsentPut: [ OrderedCollection with: link ] ].
 
+	self debugPoints removeAll.
 	dictionary keysAndValuesDo: [ :key :value |
-		self makeNewDebugPointsOnBehavior: key forLinks: value ].
-
-	self debugPoints do: [ :each | each install ]
+		self makeNewDebugPointsOnBehavior: key forLinks: value ]
 ]
 
 { #category : 'as yet unclassified' }
 DartDpCodeInstrumentation >> privateStop [
 
-	DartDebugPoint removeAll
+	self debugPoints do: [ :each | each remove ].
+	(Pragma allNamed: #DartInstrumentation) do: [ :p |
+		p method methodClass removeSelector: p method selector ].
+	(DebugPoint all includesAny: self debugPoints) ifTrue: [
+		Error new signal: 'Not removed' ]
 ]

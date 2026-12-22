@@ -16,10 +16,10 @@ DartRepositoryForTest class >> link_req_source_test01_dartobjectfortest_initiali
 
 	<DartLink>
 	^ DartLink new
-   methodClass: DartObjectForTest;
-   methodSelector: #initialize;
-   requirement: self req_source_test01;
-   yourself
+		  methodClass: DartObjectForTest;
+		  methodSelector: #initialize;
+		  requirement: self req_source_test01;
+		  yourself
 ]
 
 { #category : 'generated-dartlink' }
@@ -41,6 +41,28 @@ DartRepositoryForTest class >> link_req_source_test01_dartobjectfortest_methodTh
    methodClass: DartObjectForTest;
    methodSelector: #methodThatReturnSelf;
    requirement: self req_source_test01;
+   yourself
+]
+
+{ #category : 'generated-dartlink' }
+DartRepositoryForTest class >> link_req_source_test01_dartobjectfortest_methodWithAnArgument [
+
+	<DartLink>
+	^ DartLink new
+   methodClass: DartObjectForTest;
+   methodSelector: #methodWithAnArgument:;
+   requirement: self req_source_test01;
+   yourself
+]
+
+{ #category : 'generated-dartlink' }
+DartRepositoryForTest class >> link_req_source_test02_dartobjectfortest_initialize [
+
+	<DartLink>
+	^ DartLink new
+   methodClass: DartObjectForTest;
+   methodSelector: #initialize;
+   requirement: self req_source_test02;
    yourself
 ]
 

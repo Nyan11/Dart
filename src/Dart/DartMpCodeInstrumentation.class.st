@@ -29,11 +29,22 @@ DartMpCodeInstrumentation >> initialize [
 ]
 
 { #category : 'as yet unclassified' }
+DartMpCodeInstrumentation >> makeNewMethodFor: aLink [
+
+	aLink methodClass compile:
+		('<1s><r><t>%<DartInstrumentation><r><r><t>"To remove. I was created by DartDpCodeInstrumentation >> #makeNewMethodFor:"<r><r><t>^ super <1s><r>'
+			 expandMacrosWith: aLink methodSelector)
+]
+
+{ #category : 'as yet unclassified' }
 DartMpCodeInstrumentation >> privateStart [
 
 	| dictionary |
 	self proxies removeAll.
 	dictionary := Dictionary new.
+	self repository links do: [ :link |
+			(link methodClass includesSelector: link methodSelector) ifFalse: [
+				self makeNewMethodFor: link ] ].
 	self repository links do: [ :link |
 			dictionary
 				at: link method
@@ -53,12 +64,8 @@ DartMpCodeInstrumentation >> privateStop [
 	self proxies do: [ :each |
 		each isInstalled ifFalse: [ each uninstall ] ].
 	Smalltalk garbageCollect.
-	self flag: #TODO. "a bit of brutforce"
-	"self proxies do: [ :each |
-			| class |
-			class := each proxifiedMethod methodClass.
-			class methodDict keys do: [ :selector |
-				selector isSymbol ifFalse: [ class removeSelector: selector ] ] ]"
+	(Pragma allNamed: #DartInstrumentation) do: [ :p |
+		p method methodClass removeSelector: p method selector ].
 ]
 
 { #category : 'as yet unclassified' }

@@ -17,21 +17,23 @@ DartRepositoryTest >> repository [
 { #category : 'running' }
 DartRepositoryTest >> setUp [
 
+	super setUp.
 	repository := DartRepositoryForTest reset repository.
 	repository codeInstrumentation isTesting: true
 ]
 
 { #category : 'running' }
-DartRepositoryTest >> tearsDown [
+DartRepositoryTest >> tearDown [
 
-	repository stopCodeInstrumentation
+	repository stopCodeInstrumentation.
+	super tearDown
 ]
 
 { #category : 'tests' }
 DartRepositoryTest >> testIsRequirementLinked [
 
 	self assert: (self repository isRequirementLinked: DartRepositoryForTest req_source_test01).
-	self deny: (self repository isRequirementLinked: DartRepositoryForTest req_source_test02).
+	self assert: (self repository isRequirementLinked: DartRepositoryForTest req_source_test02).
 	self deny: (self repository isRequirementLinked: DartRepositoryForTest req_source_test03).
 	
 ]
@@ -60,7 +62,7 @@ DartRepositoryTest >> testIsRequirementVerified [
 
 	self deny: (self repository isRequirementVerified:
 			 DartRepositoryForTest req_source_test01).
-	self deny: (self repository isRequirementVerified:
+	self assert: (self repository isRequirementVerified:
 			 DartRepositoryForTest req_source_test02).
 	self deny: (self repository isRequirementVerified:
 			 DartRepositoryForTest req_source_test03).
@@ -70,7 +72,7 @@ DartRepositoryTest >> testIsRequirementVerified [
 	object methodWithAnArgument: 42.
 	self assert: (self repository isRequirementVerified:
 			 DartRepositoryForTest req_source_test01).
-	self deny: (self repository isRequirementVerified:
+	self assert: (self repository isRequirementVerified:
 			 DartRepositoryForTest req_source_test02).
 	self deny: (self repository isRequirementVerified:
 			 DartRepositoryForTest req_source_test03)

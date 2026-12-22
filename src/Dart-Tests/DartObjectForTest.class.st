@@ -8,7 +8,7 @@ Class {
 { #category : 'as yet unclassified' }
 DartObjectForTest >> methodThatReturn42 [
 
-	^ 42	
+	^ 42
 ]
 
 { #category : 'as yet unclassified' }

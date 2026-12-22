@@ -16,7 +16,7 @@ DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args return
 
 	self links do: [ :each |
 			self
-				afterExecutionWithReceiver: receiver
+				executeAfterWithReceiver: receiver
 				arguments: args
 				returnValue: value
 				link: each ].
@@ -24,7 +24,17 @@ DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args return
 ]
 
 { #category : 'initialization' }
-DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args returnValue: value link: aLink [
+DartMpLinkHandler >> beforeExecutionWithReceiver: receiver arguments: args [
+
+	self links do: [ :each |
+		self
+			executeBeforeWithReceiver: receiver
+			arguments: args
+			link: each ]
+]
+
+{ #category : 'initialization' }
+DartMpLinkHandler >> executeAfterWithReceiver: receiver arguments: args returnValue: value link: aLink [
 
 	| verification |
 	verification := self pendingVerifications
@@ -41,17 +51,7 @@ DartMpLinkHandler >> afterExecutionWithReceiver: receiver arguments: args return
 ]
 
 { #category : 'initialization' }
-DartMpLinkHandler >> beforeExecutionWithReceiver: receiver arguments: args [
-
-	self links do: [ :each |
-		self
-			beforeExecutionWithReceiver: receiver
-			arguments: args
-			link: each ]
-]
-
-{ #category : 'initialization' }
-DartMpLinkHandler >> beforeExecutionWithReceiver: receiver arguments: args link: aLink [
+DartMpLinkHandler >> executeBeforeWithReceiver: receiver arguments: args link: aLink [
 
 	| verification |
 	verification := DartVerification new
