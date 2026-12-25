@@ -172,16 +172,10 @@ DartBrowserPresenter >> repository: anObject [
 DartBrowserPresenter >> requirementColumns [
 
 	^ {
-		  ((SpImageTableColumn title: 'link' evaluated: [ :req |
-				    (self repository isRequirementLinked: req)
-					    ifTrue: [
-							    (self repository isRequirementVerified: req)
-								    ifTrue: [ self iconNamed: #testGreen ]
-								    ifFalse: [ self iconNamed: #testNotRun ] ]
-					    ifFalse: [ self iconNamed: #blank ] ]) width: 25).
-		  ((SpStringTableColumn
-			    title: 'Requirement'
-			    evaluated: [ :req | req uuid asString ])
+		  ((SpStringTableColumn title: 'Requirement' evaluated: [ :req |
+				    '<1s> - <2s>'
+					    expandMacrosWith: req uuid asString
+					    with: req contents ])
 			   displayColor: [ :req |
 					   ((self repository linksForRequirement: req) anySatisfy: [
 							    :link | link methodClass = self currentClass ])
@@ -194,24 +188,21 @@ DartBrowserPresenter >> requirementColumns [
 			   title: 'Verification';
 			   addAllColumns: {
 					   ((SpImageTableColumn new evaluated: [ :req |
-								     (self repository isRequirementVerified: req)
-									     ifTrue: [ self iconNamed: #thumbsUp ]
-									     ifFalse: [ self iconNamed: #thumbsDown ] ]) width: 30).
+								     (self repository isRequirementLinked: req)
+									     ifTrue: [
+											     (self repository isRequirementVerified: req)
+												     ifTrue: [ self iconNamed: #remotesManagerAddRemote ]
+												     ifFalse: [ self iconNamed: #remotesManagerRemoveRemote ] ]
+									     ifFalse: [ self iconNamed: #smallError ] ]) width: 30).
 					   (SpImageTableColumn new evaluated: [ :req |
 								    (self repository verificationsForRequirement: req)
-									    ifNotEmpty: [ :verif | (DateAndTime fromUnixTime: verif last timeAfterExecution) printString ]
-									    ifEmpty: [ '--' ] ]) }).
-		  (SpCompositeTableColumn new
-			   title: 'Validation';
-			   addAllColumns: {
-					   ((SpImageTableColumn new evaluated: [ :req |
-								     req isRequirementValidated
-									     ifTrue: [ self iconNamed: #thumbsUp ]
-									     ifFalse: [ self iconNamed: #thumbsDown ] ]) width: 30).
-					   (SpImageTableColumn new evaluated: [ :req |
-								    req isRequirementValidated
-									    ifTrue: [ req validation time printString ]
-									    ifFalse: [ '--' ] ]) }) }
+									    ifNotEmpty: [ :verif |
+										    (DateAndTime fromUnixTime: verif last timeAfterExecution)
+											    printString ]
+									    ifEmpty: [
+											    (self repository isRequirementLinked: req)
+												    ifTrue: [ 'no verification' ]
+												    ifFalse: [ 'link missing' ] ] ]) }) }
 ]
 
 { #category : 'as yet unclassified' }

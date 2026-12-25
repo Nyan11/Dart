@@ -45,7 +45,7 @@ DartDebugPointBehavior >> executeAfterWithReceiver: receiver arguments: args ret
 	verification returnValue: value.
 	(aLink verificationConfiguration isContextValid: verification)
 		ifFalse: [ ^ self ].
-	verification timeAfterExecution: DateAndTime current asUnixTime.
+	verification timeAfterExecution: DateAndTime now.
 	aLink verificationConfiguration afterCodeExecution: verification.
 	self repository addVerification: verification.
 	self pendingVerifications removeKey: aLink
@@ -75,7 +75,7 @@ DartDebugPointBehavior >> executeBeforeWithReceiver: receiver arguments: args li
 		                yourself.
 	(aLink verificationConfiguration isContextValid: verification)
 		ifFalse: [ ^ self ].
-	verification timeBeforeExecution: DateAndTime current asUnixTime.
+	verification timeBeforeExecution: DateAndTime now.
 	self pendingVerifications at: aLink put: verification.
 	aLink verificationConfiguration beforeCodeExecution: verification
 ]

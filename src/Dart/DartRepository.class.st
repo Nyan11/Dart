@@ -74,8 +74,7 @@ DartRepository class >> updateRepository [
 { #category : 'adding' }
 DartRepository >> addLink: aLink [
 
-	self findLink: aLink ifNotFound: [ self links add: aLink ]
-	
+	(self findLink: aLink ifNotFound: [ self links add: aLink ])
 ]
 
 { #category : 'adding' }
@@ -129,6 +128,28 @@ DartRepository >> createLinkWithRequirement: aDartRequirement withClass: aClass 
 DartRepository >> deleteLink: aLink [
 
 	aLink saveMethod methodClass removeSelector: aLink saveName asSymbol
+]
+
+{ #category : 'as yet unclassified' }
+DartRepository >> dictionaryObjectsVerification [
+
+	| dictionary |
+	dictionary := Dictionary new.
+	self verifications do: [ :verif |
+			dictionary
+				at: verif receiver
+				ifPresent: [ :col | col add: verif ]
+				ifAbsentPut: [ OrderedCollection with: verif ].
+			dictionary
+				at: verif returnValue
+				ifPresent: [ :col | col add: verif ]
+				ifAbsentPut: [ OrderedCollection with: verif ].
+			verif arguments do: [ :argument |
+					dictionary
+						at: argument
+						ifPresent: [ :col | col add: verif ]
+						ifAbsentPut: [ OrderedCollection with: verif ] ] ].
+	^ dictionary
 ]
 
 { #category : 'finalization' }

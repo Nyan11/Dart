@@ -102,3 +102,9 @@ DartVerification >> timeBeforeExecution: anObject [
 
 	timeBeforeExecution := anObject
 ]
+
+{ #category : 'as yet unclassified' }
+DartVerification >> timeOfExecutionInMs [
+
+	^ (self timeAfterExecution - self timeBeforeExecution) asDuration asMilliSeconds
+]
